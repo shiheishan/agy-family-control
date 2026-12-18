@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 总览精简样稿</title>
+<style>
+  :root {
+    --navy: #0f2233; --navy-2: #16324a; --ink: #1f2a33; --muted: #6b7480;
+    --paper: #f7f0e3; --card: #fffaf1; --line: #e5d9c3;
+    --gold: #c8914a; --teal: #2fae9f; --red: #c2492d; --amber: #d99a2b; --track: #e9e0cf;
+    --serif: Georgia, "Songti SC", "STZhongsong", "Noto Serif CJK SC", serif;
+    --sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--sans); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Top bar: four daily tabs, the rest folded into 管理 */
+  header { background: var(--navy); color: #e9dcc3; }
+  header .wrap { display: flex; align-items: center; gap: 32px; height: 60px; }
+  .brand { font: 700 22px var(--serif); color: #f1d9a8; margin-right: 12px; }
+  nav { display: flex; gap: 4px; flex: 1; }
+  nav a { color: #c9bea9; text-decoration: none; padding: 8px 14px; border-radius: 8px; }
+  nav a.on { color: #fff; background: #ffffff14; }
+  nav .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--red); color: #fff; font-size: 12px; text-align: center; }
+  .tools { display: flex; gap: 8px; }
+  .tools button { background: transparent; color: #c9bea9; border: 1px solid #ffffff26; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+
+  /* Hero: answers "还剩多少" once */
+  .hero { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: #eae2d2; padding: 28px 0 36px; }
+  .family { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .family h1 { margin: 0; font: 700 30px var(--serif); color: #f6e7c8; }
+  .family span { color: #a9b3bd; font-size: 14px; }
+  .pools { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  .focus { background: #ffffff0d; border: 1px solid #f1d9a833; border-radius: 16px; padding: 24px 28px; }
+  .focus .label { color: #f1d9a8; font-size: 14px; }
+  .focus .big { font: 700 64px/1 var(--serif); color: #fff; margin: 10px 0 4px; }
+  .focus .big small { font-size: 26px; margin-left: 4px; color: #c9bea9; font-weight: 400; }
+  .focus .sub { color: #a9b3bd; }
+  .focus .advice { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #d99a2b22; color: #ffd9a0; font-size: 14px; }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: #ffffff1f; overflow: hidden; margin-top: 16px; }
+  .bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 5px; }
+  .bar .pace { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #f1d9a8; }
+  .others { display: flex; flex-direction: column; gap: 10px; }
+  .pool { background: #ffffff08; border: 1px solid #ffffff14; border-radius: 12px; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; row-gap: 2px; }
+  .pool b { font-weight: 600; color: #f0e6d4; }
+  .pool .left { font: 700 22px var(--serif); color: #fff; text-align: right; }
+  .pool .meta { color: #a9b3bd; font-size: 13px; }
+  .pool .bar { grid-column: 1 / -1; margin-top: 8px; height: 6px; }
+  .legend { margin-top: 14px; color: #8f9aa5; font-size: 12px; }
+  .legend i { display: inline-block; width: 2px; height: 10px; background: #f1d9a8; vertical-align: -1px; margin: 0 4px 0 0; }
+
+  /* Body */
+  main { padding: 28px 0 48px; }
+  .grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .card h2 { margin: 0 0 4px; font: 700 20px var(--serif); }
+  .card .hint { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .todo { list-style: none; margin: 0; padding: 0; }
+  .todo li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+  .todo li:first-child { border-top: 0; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; }
+  .todo .t { flex: 1; }
+  .todo .t div { color: var(--muted); font-size: 13px; }
+  .todo button { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .todo button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .member { display: grid; grid-template-columns: 26px 64px 64px 1fr 48px; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .member:first-of-type { border-top: 0; }
+  .av { width: 26px; height: 26px; border-radius: 50%; }
+  .member .st { font-size: 13px; color: var(--muted); }
+  .member .st.on { color: var(--teal); }
+  .mbar { position: relative; height: 8px; border-radius: 4px; background: var(--track); }
+  .mbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--teal); }
+  .mbar .floor, .mbar .cap { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--gold); }
+  .mbar .cap { background: #b9a17a; }
+  .member .pct { text-align: right; font-weight: 600; }
+  .member.gap .mbar i { background: repeating-linear-gradient(135deg, var(--red) 0 4px, #e9876f 4px 8px); }
+  .member.gap b { color: var(--red); }
+  .mlegend { margin-top: 10px; color: var(--muted); font-size: 12px; }
+  .mlegend i { display: inline-block; width: 2px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; }
+
+  .trend { margin-top: 24px; }
+  .trend-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button.on { background: var(--navy); color: #fff; }
+  svg text { font: 12px var(--sans); fill: var(--muted); }
+  .more { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .more a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 16px; font-size: 14px; }
+  .more a span { color: var(--muted); margin-left: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">AGY Family</div>
+    <nav>
+      <a class="on" href="#">总览</a>
+      <a href="#">成员</a>
+      <a href="#">投票<span class="badge">1</span></a>
+      <a href="#">群聊</a>
+      <a href="#">管理 ▾</a>
+    </nav>
+    <div class="tools"><button>中文 / EN</button><button>☾ 主题</button></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="family">
+      <h1>星屿家庭 AI 共享组</h1>
+      <span>主号 · 3 人在线 · 12:58 已同步</span>
+    </div>
+    <div class="pools">
+      <div class="focus">
+        <div class="label">最紧张 · Claude / GPT · 5 小时窗口</div>
+        <div class="big num">22%<small>剩余</small></div>
+        <div class="sub">3 小时 3 分后重置 · 按当前速度约 34 分钟用完</div>
+        <div class="bar"><i style="width:78%;background:var(--amber)"></i><span class="pace" style="left:39%"></span></div>
+        <div class="advice">建议：日常任务先改用 Gemini，它的 5 小时池还剩 86%。</div>
+      </div>
+      <div class="others">
+        <div class="pool"><b>Gemini · 5 小时</b><span class="left num">86%</span><span class="meta">4 时 45 分后重置</span><span class="meta">剩余</span><div class="bar"><i style="width:14%;background:var(--teal)"></i><span class="pace" style="left:5%"></span></div></div>
+        <div class="pool"><b>Gemini · 本周</b><span class="left num">74%</span><span class="meta">3 天 14 时后重置</span><span class="meta">剩余</span><div class="bar"><i style="width:26%;background:var(--teal)"></i><span class="pace" style="left:49%"></span></div></div>
+        <div class="pool"><b>Claude / GPT · 本周</b><span class="left num">28%</span><span class="meta">4 天 8 时后重置</span><span class="meta">剩余</span><div class="bar"><i style="width:72%;background:var(--amber)"></i><span class="pace" style="left:38%"></span></div></div>
+        <div class="legend"><i></i>竖线表示窗口时间已过去的比例，用量条超过它说明用得比均速快</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>需要你处理</h2>
+        <div class="hint">原来散在提醒条、四项概要和核对区里的事项，集中到这里</div>
+        <ul class="todo">
+          <li><span class="dot" style="background:var(--red)"></span><div class="t">有 10% 用量查不到是谁用的<div>顾言已授权但没装插件，很可能是这部分</div></div><button class="primary">提醒顾言</button></li>
+          <li><span class="dot" style="background:var(--amber)"></span><div class="t">林栖申请 Claude / GPT 临时加额 15%<div>还差 3 票过半</div></div><button>去投票</button></li>
+          <li><span class="dot" style="background:var(--amber)"></span><div class="t">近 7 天有 2 次越权使用被拦截<div>周明、顾言各 1 次</div></div><button>查看</button></li>
+          <li><span class="dot" style="background:#9aa3ad"></span><div class="t">周明还没装插件<div>装好后他的用量才会计入</div></div><button>发邀请</button></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>谁在用 Claude / GPT</h2>
+        <div class="hint">5 小时窗口 · 每人占整池的比例</div>
+        <div class="member"><svg class="av" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#c2492d"/></svg><b>陈屿</b><span class="st on">● 在线</span><div class="mbar"><i style="width:24%"></i><span class="floor" style="left:25%"></span><span class="cap" style="left:35%"></span></div><span class="pct num">24%</span></div>
+        <div class="member"><svg class="av" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1d586c"/></svg><b>林栖</b><span class="st on">● 在线</span><div class="mbar"><i style="width:20%"></i><span class="floor" style="left:25%"></span><span class="cap" style="left:35%"></span></div><span class="pct num">20%</span></div>
+        <div class="member"><svg class="av" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#b3742f"/></svg><b>沈砚</b><span class="st on">● 在线</span><div class="mbar"><i style="width:15%"></i><span class="floor" style="left:25%"></span><span class="cap" style="left:35%"></span></div><span class="pct num">15%</span></div>
+        <div class="member"><svg class="av" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#3b4f7a"/></svg><b>苏禾</b><span class="st">离线</span><div class="mbar"><i style="width:9%"></i><span class="floor" style="left:25%"></span><span class="cap" style="left:35%"></span></div><span class="pct num">9%</span></div>
+        <div class="member gap"><svg class="av" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#e9876f"/></svg><b>查不到</b><span class="st">未归因</span><div class="mbar"><i style="width:10%"></i></div><span class="pct num">10%</span></div>
+        <div class="mlegend">顾言、周明未装插件，暂无数据<i style="background:var(--gold)"></i>保底 25%<i style="background:#b9a17a"></i>弹性上限 35%</div>
+      </div>
+    </div>
+
+    <div class="card trend">
+      <div class="trend-head">
+        <div><h2>近 7 天用量</h2><div class="hint">合计 9,715,200 Token · 日均 138.8 万</div></div>
+        <div class="seg"><button class="on">7 天</button><button>30 天</button></div>
+      </div>
+      <svg viewBox="0 0 1100 200" width="100%" height="200" role="img" aria-label="近 7 天每日 Token 用量">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae9f" stop-opacity=".35"/><stop offset="1" stop-color="#2fae9f" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#e5d9c3"><line x1="50" y1="20" x2="1090" y2="20"/><line x1="50" y1="90" x2="1090" y2="90"/><line x1="50" y1="160" x2="1090" y2="160"/></g>
+        <text x="0" y="24">175 万</text><text x="0" y="94">88 万</text><text x="20" y="164">0</text>
+        <path d="M60 52 C120 50 180 45 233 47 S350 58 406 60 S520 72 580 72 S700 56 753 55 S870 48 926 49 S1030 56 1080 56 L1080 160 L60 160 Z" fill="url(#g)"/>
+        <path d="M60 52 C120 50 180 45 233 47 S350 58 406 60 S520 72 580 72 S700 56 753 55 S870 48 926 49 S1030 56 1080 56" fill="none" stroke="#1d586c" stroke-width="2.5"/>
+        <g fill="#1d586c"><circle cx="60" cy="52" r="4"/><circle cx="233" cy="47" r="4"/><circle cx="406" cy="60" r="4"/><circle cx="580" cy="72" r="4"/><circle cx="753" cy="55" r="4"/><circle cx="926" cy="49" r="4"/><circle cx="1080" cy="56" r="4"/></g>
+        <g text-anchor="middle"><text x="60" y="186">12/12</text><text x="233" y="186">12/13</text><text x="406" y="186">12/14</text><text x="580" y="186">12/15</text><text x="753" y="186">12/16</text><text x="926" y="186">12/17</text><text x="1080" y="186">12/18</text></g>
+      </svg>
+    </div>
+
+    <div class="more">
+      <a href="#">配额明细<span>阈值、策略版本、付费 Credits</span></a>
+      <a href="#">用量核对<span>官方用量 vs 成员回传</span></a>
+      <a href="#">任务队列<span>1 个进行中</span></a>
+      <a href="#">异常记录<span>2 条</span></a>
+      <a href="#">添加设备</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

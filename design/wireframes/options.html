@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>配额显示 · 三个方案</title>
+<style>
+  :root { --ok: #1f9d55; --warn: #d48a00; --bad: #d23b2e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #000; font: 13px/1.45 "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 28px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .opt { border: 1.5px solid #000; padding: 18px 20px; margin-top: 26px; position: relative; }
+  .tag { position: absolute; top: -12px; left: 12px; background: #000; color: #fff; font-weight: 700; padding: 1px 10px; border-radius: 10px; }
+  .idea { color: #555; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .model { font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .muted { color: #555; }
+
+  /* A battery */
+  .bat-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .bat-row .per { width: 46px; color: #555; }
+  .battery { position: relative; width: 150px; height: 46px; border: 2.5px solid #000; border-radius: 9px; padding: 4px; }
+  .battery::after { content: ""; position: absolute; right: -9px; top: 13px; width: 6px; height: 15px; background: #000; border-radius: 0 3px 3px 0; }
+  .battery i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+  .battery b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  .bat-row .say { font-size: 14px; }
+  .who { margin-top: 6px; border-top: 1px solid #000; padding-top: 8px; }
+  .who div { display: grid; grid-template-columns: 50px 1fr 40px; gap: 8px; align-items: center; margin: 3px 0; font-size: 12px; }
+  .who span.b { height: 6px; background: #000; }
+  .who span.u { height: 6px; background: repeating-linear-gradient(135deg,#000 0 2px,#fff 2px 4px); }
+
+  /* B gauge */
+  .gauges { display: flex; gap: 26px; }
+  .gauge { text-align: center; }
+  .gauge svg { width: 190px; height: 112px; }
+  .gauge .v { font-size: 22px; font-weight: 700; margin-top: -6px; }
+
+  /* C timeline */
+  .tl { margin-bottom: 18px; }
+  .tl .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .tl .head b.big { font-size: 15px; }
+  .axis { position: relative; height: 22px; display: flex; border: 1.5px solid #000; }
+  .axis .ok { background: color-mix(in srgb, var(--c) 45%, #fff); }
+  .axis .no { background: repeating-linear-gradient(135deg,#d23b2e 0 2px,#fff 2px 7px); }
+  .axis .lab { position: absolute; top: 100%; font-size: 11px; color: #555; transform: translateX(-50%); margin-top: 2px; white-space: nowrap; }
+  .rec { background: #000; color: #fff; padding: 1px 8px; font-size: 12px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>配额怎么显示 · 三个方案</h1>
+  <div class="muted">同一组演示数据。颜色仍然表示紧张程度：绿 充裕　黄 注意　红 紧张</div>
+
+  <!-- A -->
+  <div class="opt"><span class="tag">A 电池</span>
+    <p class="idea">像手机电量。不用学就知道：格子越少越危险，旁边一句话说「还能撑多久」。谁用掉的，放在下面一个像「电池用量」那样的排行里。</p>
+    <div class="grid">
+      <div>
+        <div class="model">Gemini</div>
+        <div class="bat-row"><span class="per">5 小时</span><div class="battery" style="--c:var(--ok)"><i style="width:86%"></i><b>86%</b></div><span class="say">约 1时32分用完 · 4时45分后充满</span></div>
+        <div class="bat-row"><span class="per">本周</span><div class="battery" style="--c:var(--ok)"><i style="width:74%"></i><b>74%</b></div><span class="say">够用到充满 · 3天14时后</span></div>
+        <div class="who muted">5 小时里谁用的
+          <div><span>陈屿</span><span class="b" style="width:43%"></span><span>6%</span></div>
+          <div><span>沈砚</span><span class="b" style="width:36%"></span><span>5%</span></div>
+          <div><span>苏禾</span><span class="b" style="width:21%"></span><span>3%</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="model">Claude / GPT</div>
+        <div class="bat-row"><span class="per">5 小时</span><div class="battery" style="--c:var(--warn)"><i style="width:22%"></i><b>22%</b></div><span class="say"><b>34 分钟后用完</b> · 3时3分后充满</span></div>
+        <div class="bat-row"><span class="per">本周</span><div class="battery" style="--c:var(--warn)"><i style="width:28%"></i><b>28%</b></div><span class="say"><b>约 1 天后用完</b> · 4天8时后充满</span></div>
+        <div class="who muted">5 小时里谁用的
+          <div><span>陈屿</span><span class="b" style="width:100%"></span><span>24%</span></div>
+          <div><span>林栖</span><span class="b" style="width:83%"></span><span>20%</span></div>
+          <div><span>沈砚</span><span class="b" style="width:62%"></span><span>15%</span></div>
+          <div><span><b style="color:#000">未知</b></span><span class="u" style="width:42%"></span><span>10%</span></div>
+          <div><span>苏禾</span><span class="b" style="width:37%"></span><span>9%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="opt"><span class="tag">B 油表</span>
+    <p class="idea">像汽车油表：指针从 F（满）往 E（空）走。表盘上的小三角是「按均速现在该在哪」，指针比三角更靠 E 就是用得快了。</p>
+    <div class="grid">
+      <div><div class="model">Gemini</div><div class="gauges" id="g1"></div></div>
+      <div><div class="model">Claude / GPT</div><div class="gauges" id="g2"></div></div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="opt"><span class="tag">C 时间线</span><span class="rec">我推荐</span>
+    <p class="idea">不画「还剩多少」，直接画「接下来什么时候能用」。从现在到重置是一条时间轴：有色段能用，红色斜纹段是「已用完、等重置」。一眼就能看出要不要换模型。</p>
+    <div class="grid">
+      <div>
+        <div class="model">Gemini</div>
+        <div class="tl" style="--c:var(--ok)"><div class="head"><span>5 小时 · 剩 <b style="color:var(--ok)">86%</b></span><span class="muted">14:30 用完，之后等 3 小时</span></div>
+          <div class="axis"><div class="ok" style="width:32%"></div><div class="no" style="width:68%"></div><span class="lab" style="left:0;transform:none">现在 12:58</span><span class="lab" style="left:32%">14:30 用完</span><span class="lab" style="left:100%;transform:translateX(-100%)">17:43 重置</span></div></div>
+        <div class="tl" style="--c:var(--ok);margin-top:30px"><div class="head"><span>本周 · 剩 <b style="color:var(--ok)">74%</b></span><span class="muted">够用到重置</span></div>
+          <div class="axis"><div class="ok" style="width:100%"></div><span class="lab" style="left:0;transform:none">现在</span><span class="lab" style="left:100%;transform:translateX(-100%)">周二 02:58 重置</span></div></div>
+      </div>
+      <div>
+        <div class="model">Claude / GPT</div>
+        <div class="tl" style="--c:var(--warn)"><div class="head"><span>5 小时 · 剩 <b style="color:var(--warn)">22%</b></span><b class="big">13:32 用完，之后等 2.5 小时</b></div>
+          <div class="axis"><div class="ok" style="width:19%"></div><div class="no" style="width:81%"></div><span class="lab" style="left:0;transform:none">现在 12:58</span><span class="lab" style="left:19%">13:32 用完</span><span class="lab" style="left:100%;transform:translateX(-100%)">16:01 重置</span></div></div>
+        <div class="tl" style="--c:var(--warn);margin-top:30px"><div class="head"><span>本周 · 剩 <b style="color:var(--warn)">28%</b></span><b class="big">明天用完，之后等 3 天</b></div>
+          <div class="axis"><div class="ok" style="width:23%"></div><div class="no" style="width:77%"></div><span class="lab" style="left:0;transform:none">现在</span><span class="lab" style="left:23%">明天 13:00</span><span class="lab" style="left:100%;transform:translateX(-100%)">周二 20:58 重置</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Fuel gauge: F at right, E at left; remaining r, expected (by even pace) e.
+function gauge(label, r, e, c, sub) {
+  const ang = p => Math.PI * (1 - p / 100); // 0% -> left (E), 100% -> right (F)
+  const pt = (p, rad) => [95 + rad * Math.cos(ang(p)), 100 - rad * Math.sin(ang(p))];
+  const [nx, ny] = pt(r, 70), [tx, ty] = pt(e, 86);
+  const arc = (a, b, col, w) => { const [x1,y1]=pt(a,80),[x2,y2]=pt(b,80); return `<path d="M${x1} ${y1} A80 80 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="${w}" fill="none"/>`; };
+  return `<div class="gauge"><svg viewBox="0 0 190 112">${arc(0,100,'#ddd',10)}${arc(0,r,c,10)}
+    <text x="6" y="110" font-size="12" font-weight="700">E</text><text x="174" y="110" font-size="12" font-weight="700">F</text>
+    <polygon points="${tx},${ty} ${tx-5},${ty-9} ${tx+5},${ty-9}" fill="#000" transform="rotate(${90 - e*1.8} ${tx} ${ty})"/>
+    <line x1="95" y1="100" x2="${nx}" y2="${ny}" stroke="#000" stroke-width="3" stroke-linecap="round"/><circle cx="95" cy="100" r="6"/></svg>
+    <div class="v" style="color:${c}">${r}%</div><div>${label}</div><div class="muted" style="font-size:12px">${sub}</div></div>`;
+}
+document.getElementById('g1').innerHTML = gauge('5 小时', 86, 95, 'var(--ok)', '4时45分后加满') + gauge('本周', 74, 49, 'var(--ok)', '够用到加满');
+document.getElementById('g2').innerHTML = gauge('5 小时', 22, 61, 'var(--warn)', '<b style="color:#000">34 分钟后见底</b>') + gauge('本周', 28, 38, 'var(--warn)', '<b style="color:#000">约 1 天后见底</b>');
+</script>
+</body>
+</html>

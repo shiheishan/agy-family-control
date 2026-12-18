@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 群聊</title><link rel="stylesheet" href="pages.css" /><style>.room{padding:12px 14px;border-bottom:1px solid #000}.room.on{border-left:4px solid #000}
+.vote{border-bottom:1.5px solid #000;padding:14px 20px;background:#f6f6f6}
+.pips{display:flex;gap:4px}.pips i{width:44px;height:8px;border:1px solid #000}.pips i.y{background:#000}.pips i.need{border-right:3px solid var(--warn)}
+.date{text-align:center;margin-bottom:10px}.date span{border:1px solid #000;padding:1px 10px;font-size:11px}
+.msg{margin:12px 0;max-width:70%}.msg.me{margin-left:auto;text-align:right}.bubble{display:inline-block;border:1.5px solid #000;padding:7px 12px;text-align:left}.msg.me .bubble{background:#000;color:#fff}</style></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it on" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
+    <span style="flex:1"></span>
+    <span class="btn">刷新</span><span class="btn">更多 ▾</span>
+  </div>
+  <div class="titlebar"><h1>群聊</h1><span class="chip ok">端到端加密</span><span class="sp"></span><span class="btn">群成员</span><span class="btn">+ 新建群聊</span><span class="btn solid">+ 发起提额申请</span></div>
+  <div class="cols" style="grid-template-columns:220px 1fr;gap:0;border:1.5px solid #000;height:620px">
+    <div style="border-right:1.5px solid #000">
+      <div class="room on"><b>家庭配额协同群</b><div class="muted">6 人 · 1 项投票</div></div>
+      <div class="room"><b>发版回归值班组</b><div class="muted">3 人</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div class="vote">
+        <div class="titlebar" style="margin:0 0 6px"><b>投票 · 林栖申请 Claude / GPT 5 小时临时 +15%</b><span class="sp"></span><span class="muted">24:53 截止</span></div>
+        <div class="muted">“发版前完成类型检查与全量回归测试。”</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:10px">
+          <div class="pips"><i class="y"></i><i class="y"></i><i class="need"></i><i></i><i></i></div>
+          <span>同意 <b>2</b> / 需 3 票</span><span class="sp" style="flex:1"></span>
+          <span class="muted" style="text-decoration:underline">主号直批</span><span class="btn danger">拒绝</span><span class="btn solid">同意</span></div>
+      </div>
+      <div style="flex:1;padding:16px 20px">
+        <div class="date"><span>2026-12-18</span></div>
+        <div class="msg me"><div class="muted">陈屿 14:13</div><div class="bubble">大家下午好，我刚跑完一轮核心测试，Gemini 池还剩 86%，常规检索优先走 Gemini。</div></div>
+        <div class="msg"><div class="muted">林栖 14:17</div><div class="bubble">收到，我刚发起了 Claude / GPT 5 小时 +15% 的临时提额表决，目前 2/3 票。</div></div>
+        <div class="msg"><div class="muted">沈砚 14:19</div><div class="bubble">已看到申请，我先确认一下并发租约，倒计时结束就帮你点同意。</div></div>
+      </div>
+      <div style="border-top:1.5px solid #000;padding:10px 14px;display:flex;gap:10px;align-items:center">
+        <span class="field" style="flex:1;color:#888">输入消息（回车发送）</span><span class="btn">发配额卡</span><span class="btn solid">发送</span></div>
+    </div>
+  </div>
+</div></body></html>

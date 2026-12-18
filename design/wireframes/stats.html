@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 统计</title><link rel="stylesheet" href="pages.css" /><style>.srow{margin:12px 0}</style></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><span class="lab">管理</span><a class="it on" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
+    <span style="flex:1"></span>
+    <span class="btn">刷新</span><span class="btn">更多 ▾</span>
+  </div>
+  <div class="titlebar"><h1>统计</h1><span class="muted">仅主号可见</span><span class="sp"></span><span class="seg"><span>24 小时</span><span>7 天</span><span class="on">30 天</span></span></div>
+  <div class="titlebar" style="margin-bottom:4px"><h2>用量趋势</h2><span class="muted">合计 $57.16 · 2,048 步 · 日均 $1.91</span></div>
+  <svg viewBox="0 0 1220 200" width="100%" height="200">
+    <line x1="40" y1="180" x2="1215" y2="180" stroke="#000"/><line x1="40" y1="110" x2="1215" y2="110" stroke="#000" stroke-dasharray="6 4"/>
+    <path d="M45 140 C100 120 140 100 180 95 S240 130 280 120 S350 70 400 80 S460 130 520 115 S600 60 650 65 S720 120 780 110 S860 70 900 72 S960 125 1010 118 S1080 60 1120 70 S1190 95 1210 92" fill="none" stroke="#000" stroke-width="2"/>
+    <g font-size="11" fill="#555"><text x="45" y="197">11-19</text><text x="330" y="197">11-29</text><text x="620" y="197">12-04</text><text x="910" y="197">12-14</text><text x="1170" y="197">12-18</text><text x="1160" y="104">均值 $1.91</text></g>
+  </svg>
+  <div class="cols section" style="grid-template-columns:1fr 1fr">
+    <div><h2>谁用了哪个模型</h2><div class="hint">▮ 灰 = Gemini　▮ 黑 = Claude / GPT · 30 天</div>
+      <div class="srow"><div class="titlebar" style="margin:0 0 4px"><b>陈屿</b><span class="muted">主要用 Claude / GPT</span><span class="sp"></span><span class="muted">30% · 44 步</span></div>
+      <div class="bar" style="height:12px"><i style="width:12%;background:#888"></i><i style="left:12%;width:18%"></i></div></div><div class="srow"><div class="titlebar" style="margin:0 0 4px"><b>林栖</b><span class="muted">主要用 Claude / GPT</span><span class="sp"></span><span class="muted">21.5% · 33 步</span></div>
+      <div class="bar" style="height:12px"><i style="width:7.5%;background:#888"></i><i style="left:7.5%;width:14%"></i></div></div><div class="srow"><div class="titlebar" style="margin:0 0 4px"><b>沈砚</b><span class="muted">主要用 Gemini</span><span class="sp"></span><span class="muted">20% · 22 步</span></div>
+      <div class="bar" style="height:12px"><i style="width:14.5%;background:#888"></i><i style="left:14.5%;width:5.5%"></i></div></div><div class="srow"><div class="titlebar" style="margin:0 0 4px"><b>苏禾</b><span class="muted">主要用 Gemini</span><span class="sp"></span><span class="muted">12% · 13 步</span></div>
+      <div class="bar" style="height:12px"><i style="width:9%;background:#888"></i><i style="left:9%;width:3%"></i></div></div></div>
+    <div><h2>30 天花了多少</h2><div class="hint">合计 $42.60</div>
+      <table><tr><td>陈屿</td><td style="width:55%"><div class="bar"><i style="width:100%"></i></div></td><td class="num">$16.20 · 38%</td></tr>
+      <tr><td>林栖</td><td><div class="bar"><i style="width:83%"></i></div></td><td class="num">$13.40 · 31%</td></tr>
+      <tr><td>沈砚</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">$8.10 · 19%</td></tr>
+      <tr><td>苏禾</td><td><div class="bar"><i style="width:30%"></i></div></td><td class="num">$4.90 · 12%</td></tr></table></div>
+  </div>
+  <div class="section"><div class="titlebar" style="margin-bottom:8px"><h2>明细</h2><span class="field">全部成员 ▾</span><span class="field">全部配额池 ▾</span><span class="field">日期范围</span><span class="sp"></span><span class="btn">导出 CSV</span><span class="btn">导出 JSON</span></div>
+    <table><tr><th>时间</th><th>成员</th><th>模型 / 配额池</th><th class="num">Token</th><th class="num">折合</th></tr>
+    <tr><td>12-18 14:05</td><td>陈屿</td><td>claude-sonnet-4-6 · Claude / GPT 5 小时</td><td class="num">182,400</td><td class="num">$0.41</td></tr>
+    <tr><td>12-18 13:52</td><td>林栖</td><td>claude-opus-4-6 · Claude / GPT 5 小时</td><td class="num">96,200</td><td class="num">$0.63</td></tr>
+    <tr><td>12-18 13:40</td><td>沈砚</td><td>gemini-4-neon · Gemini 5 小时</td><td class="num">240,800</td><td class="num">$0.18</td></tr></table></div>
+</div></body></html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 总览黑白线稿</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #000; font: 13px/1.45 "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 20px 28px 40px; }
+  .box { position: relative; border: 1.5px solid #000; padding: 14px 16px; }
+  .no { position: absolute; top: -11px; left: 10px; background: #000; color: #fff; font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 10px; }
+  h2 { margin: 0 0 2px; font-size: 15px; }
+  .hint { color: #555; font-size: 12px; margin-bottom: 10px; }
+  .row { display: flex; gap: 14px; }
+  .grid { display: grid; gap: 22px; margin-top: 22px; }
+  .chip { display: inline-block; border: 1px solid #000; padding: 1px 7px; font-size: 11px; margin-right: 4px; }
+  .chip.dash { border-style: dashed; }
+  .btn { display: inline-block; border: 1.5px solid #000; padding: 3px 10px; font-size: 12px; }
+  .btn.solid { background: #000; color: #fff; }
+  .bar { position: relative; height: 10px; border: 1px solid #000; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #000; }
+  .bar u { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg,#000 0 2px,#fff 2px 5px); }
+  .bar s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #000; }
+  .ph { border: 1px dashed #000; display: flex; align-items: center; justify-content: center; color: #555; }
+  .muted { color: #555; }
+  .big { font-size: 30px; font-weight: 700; line-height: 1; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 7px 6px; border-top: 1px solid #000; font-weight: 400; }
+  th { font-size: 11px; color: #555; border-top: 0; }
+  tr.sel td { border-left: 0; outline: 2px solid #000; outline-offset: -2px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .legend { font-size: 11px; color: #555; margin-top: 8px; }
+  .note { margin-top: 26px; border-top: 1.5px solid #000; padding-top: 10px; font-size: 12px; color: #555; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Nav (every page) -->
+  <div class="box" style="display:flex;align-items:center;gap:18px">
+    <b style="font-size:16px">AGY Family</b>
+    <span><u>总览</u></span><span>成员 6</span><span>投票 1</span><span>群聊</span><span>公约</span><span>通知</span><span>洞察</span><span>密钥箱</span>
+    <span style="flex:1"></span>
+    <span class="btn">使用教程</span><span class="btn">中文 / EN</span><span class="btn">刷新</span><span class="btn">更多 ▾</span>
+  </div>
+
+  <div class="grid">
+    <!-- 1 alert -->
+    <div class="box"><span class="no">1</span>⚠ 未归因用量提醒：官方已用超过成员回传总和，尚未安装插件的授权成员：顾言</div>
+
+    <!-- 2 hero -->
+    <div class="box"><span class="no">2</span>
+      <div class="row" style="align-items:baseline;margin-bottom:8px">
+        <b style="font-size:20px">星屿家庭 AI 共享组 ▾</b><span class="chip">主号</span><span class="muted">○○○ 3 人在线 · 已同步 12:58</span>
+      </div>
+      <div class="row" style="gap:24px">
+        <div style="flex:1">
+          <div class="legend" style="margin:0 0 4px">▮ 插件回传　▨ 未归因　▯ 剩余　| 均速参考</div>
+          <table>
+            <tr><th>周期 / 模型</th><th style="width:40%">0 ── 25 ── 50 ── 75 ── 100%</th><th class="num">已用</th><th class="num">剩余</th><th class="num">比均速</th><th class="num">距重置</th></tr>
+            <tr><td>5 小时 · Gemini</td><td><div class="bar"><i style="width:14%"></i><s style="left:5%"></s></div></td><td class="num">14%</td><td class="num"><b>86%</b></td><td class="num">快 9</td><td class="num">4时45分</td></tr>
+            <tr class="sel"><td>5 小时 · Claude / GPT</td><td><div class="bar"><i style="width:68%"></i><u style="left:68%;width:10%"></u><s style="left:39%"></s></div></td><td class="num">78%</td><td class="num"><b>22%</b></td><td class="num">快 39</td><td class="num">3时3分</td></tr>
+            <tr><td>本周 · Gemini</td><td><div class="bar"><i style="width:26%"></i><s style="left:49%"></s></div></td><td class="num">26%</td><td class="num"><b>74%</b></td><td class="num">慢 22.8</td><td class="num">3天14时</td></tr>
+            <tr><td>本周 · Claude / GPT</td><td><div class="bar"><i style="width:72%"></i><s style="left:38%"></s></div></td><td class="num">72%</td><td class="num"><b>28%</b></td><td class="num">快 33.9</td><td class="num">4天8时</td></tr>
+          </table>
+          <div style="margin-top:10px;border-top:1px dashed #000;padding-top:6px">Claude / GPT · 5 小时 ｜ 已用 78% ｜ 时间已过 39% ｜ 余量比 Gemini 少 64 点 ｜ 约 34 分钟触底 ｜ 未归因 10%</div>
+        </div>
+        <div style="width:230px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="width:200px;height:200px;border:1.5px solid #000;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;outline:1px dashed #000;outline-offset:8px;border-radius:50%">
+            <span class="muted">Claude / GPT</span><span class="big">22%</span><span>5 小时剩余</span><span class="muted" style="font-size:11px">12/18 16:01 重置</span>
+          </div>
+          <div class="muted" style="font-size:11px;margin-top:14px">星盘 · 点中央切换周期</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 KPI -->
+    <div class="box"><span class="no">3</span>
+      <div class="row" style="gap:0">
+        <div style="flex:1;padding-right:12px"><div class="muted">选中窗口已用 ↗</div><div class="big">78%</div><div class="muted">Claude / GPT · 5 小时</div></div>
+        <div style="flex:1;padding:0 12px;border-left:1px solid #000"><div class="muted">插件回传 / 未归因 ↗</div><div class="big">68% / 10%</div><div class="muted">与官方总用量核对</div></div>
+        <div style="flex:1;padding:0 12px;border-left:1px solid #000"><div class="muted">授权席位 / 已安装 ↗</div><div class="big">5 / 4</div><div class="muted">1 位未装插件</div></div>
+        <div style="flex:1;padding-left:12px;border-left:1px solid #000"><div class="muted">待表决提额 ↗</div><div class="big">1</div><div class="muted">需过半同意（3 票）</div></div>
+      </div>
+    </div>
+
+    <!-- 4 + 5 -->
+    <div class="row" style="gap:22px;align-items:stretch">
+      <div class="box" style="flex:1.1"><span class="no">4</span>
+        <div class="row" style="justify-content:space-between"><h2>用量趋势</h2><span><span class="btn solid">近 7 天</span><span class="btn">近 30 天</span></span></div>
+        <div class="hint">合计 9,715,200 Token · 峰值 1.53M · 日均 1,387,886 · 仅主号可见</div>
+        <svg viewBox="0 0 520 170" width="100%" height="170">
+          <g stroke="#000" stroke-width=".5" stroke-dasharray="3 3"><line x1="30" y1="20" x2="515" y2="20"/><line x1="30" y1="80" x2="515" y2="80"/></g>
+          <line x1="30" y1="140" x2="515" y2="140" stroke="#000"/>
+          <path d="M35 45 C90 42 120 38 115 40 S180 52 195 52 S260 62 275 62 S330 48 355 48 S420 42 435 42 S500 48 510 48" fill="none" stroke="#000" stroke-width="2"/>
+          <line x1="35" y1="47" x2="510" y2="47" stroke="#000" stroke-dasharray="6 4"/>
+          <g font-size="10" text-anchor="middle"><text x="35" y="158">12/12</text><text x="195" y="158">12/14</text><text x="355" y="158">12/16</text><text x="505" y="158">12/18</text></g>
+        </svg>
+      </div>
+      <div class="box" style="flex:1"><span class="no">5</span>
+        <div class="row" style="justify-content:space-between"><h2>家庭成员</h2><span>查看全部 →</span></div>
+        <div class="hint">Claude / GPT · 5 小时 · 回传占池比例　| 保底 25%　¦ 弹性 35%</div>
+        <table>
+          <tr><td>○ 陈屿</td><td>● 在线</td><td style="width:38%"><div class="bar"><i style="width:24%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">24%</td><td class="num muted">12:57</td></tr>
+          <tr><td>○ 林栖</td><td>● 在线</td><td><div class="bar"><i style="width:20%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">20%</td><td class="num muted">12:56</td></tr>
+          <tr><td>○ 沈砚</td><td>● 在线</td><td><div class="bar"><i style="width:15%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">15%</td><td class="num muted">12:54</td></tr>
+          <tr><td>○ 苏禾</td><td>空闲</td><td><div class="bar"><i style="width:9%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">9%</td><td class="num muted">11:53</td></tr>
+          <tr><td>○ 顾言</td><td class="muted">未安装</td><td><div class="bar"></div></td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>○ 周明</td><td class="muted">未安装</td><td><div class="bar"></div></td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td><b>▨ 未归因差额</b></td><td>账实差额</td><td><div class="bar"><u style="left:0;width:10%"></u></div></td><td class="num">10%</td><td class="num muted">官方 78%</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6 + 7 -->
+    <div class="row" style="gap:22px;align-items:stretch">
+      <div class="box" style="flex:1.1"><span class="no">6</span>
+        <div class="row" style="justify-content:space-between"><h2>模型配额</h2><span><span class="chip">池容量已校准</span><span class="chip">策略版本 #11</span></span></div>
+        <div class="hint">按 5 小时和每周窗口分别统计，不含 Flow 积分</div>
+        <div class="box" style="padding:6px 10px;border-width:1px;margin-bottom:10px">ⓘ Claude / GPT 偏紧，日常任务可手动切至 Gemini（仅建议）</div>
+        <b>Gemini</b> <span class="chip">L1 充裕</span>
+        <table style="margin:4px 0 10px">
+          <tr><td>5小时 <span class="chip">L1</span></td><td><b>86%</b> 剩余</td><td style="width:34%"><div class="bar" style="background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 6px)"><i style="width:86%;opacity:.0"></i></div></td><td class="muted">约 1时32分触底</td><td class="num muted">4时45分后重置</td></tr>
+          <tr><td>周限额 <span class="chip">余量最低</span></td><td><b>74%</b> 剩余</td><td><div class="bar" style="background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 6px)"></div></td><td class="muted">日均建议 20.7%/d</td><td class="num muted">3天14时后重置</td></tr>
+        </table>
+        <b>Claude / GPT</b> <span class="chip">L3 注意</span>
+        <table style="margin:4px 0 10px">
+          <tr><td>5小时 <span class="chip">L3</span></td><td><b>22%</b> 剩余</td><td style="width:34%"><div class="bar" style="background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 6px)"></div></td><td><span class="chip dash">池收紧回保底</span></td><td class="num muted">3时03分后重置</td></tr>
+          <tr><td>周限额 <span class="chip">L3</span></td><td><b>28%</b> 剩余</td><td><div class="bar" style="background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 6px)"></div></td><td class="muted">日均仅剩 6.5%/d</td><td class="num muted">4天08时后重置</td></tr>
+        </table>
+        <div class="box" style="border-width:1px;padding:8px 10px" ><b>付费 AI Credits</b>（与套餐配额分开）· 1000 / 1000　<span class="chip">防扣硬锁就绪</span></div>
+        <div class="legend">28 格刻度条 · 亮格=剩余 暗格=已用 · 不自动降档</div>
+      </div>
+      <div class="box" style="flex:1"><span class="no">7</span>
+        <h2>用量核对</h2>
+        <div class="hint">对照官方用量与成员回传记录，斜纹标出未归因差额</div>
+        <span class="btn">校准满池基准 ($)</span> <span class="btn">匿名占比视图</span> <span class="chip dash">疑似未装插件消耗</span>
+        <div class="box" style="border-width:1px;padding:6px 10px;margin:10px 0">🛡 未归因缺口隔离保护已启用</div>
+        <div class="box" style="border-width:1px;padding:6px 10px;margin-bottom:12px">⚠ 存在未归因用量 · 请核对未装插件成员：顾言</div>
+        <b>Claude / GPT · 5小时</b> <span class="chip">满池基准 $320</span>
+        <div class="bar" style="height:16px;margin:6px 0 4px"><i style="width:24%"></i><i style="left:24.5%;width:19.5%;background:repeating-linear-gradient(90deg,#000 0 3px,#fff 3px 5px)"></i><i style="left:44.5%;width:14.5%;background:#555"></i><i style="left:59.5%;width:8.5%;background:repeating-linear-gradient(0deg,#000 0 2px,#fff 2px 4px)"></i><u style="left:68%;width:10%"></u></div>
+        <div class="row muted" style="font-size:11px;gap:22px"><span>官方总已用 <b style="color:#000">78%</b></span><span>插件回传 <b style="color:#000">68%</b></span><span>未归因 <b style="color:#000">10%</b></span></div>
+        <div class="legend">陈屿 24 · 林栖 20 · 沈砚 15 · 苏禾 9 · 未归因 10</div>
+        <div style="margin-top:14px"><b>Gemini · 5小时</b> <span class="chip">满池基准 $240</span> <span class="chip">账实一致</span></div>
+        <div class="bar" style="height:16px;margin:6px 0 4px"><i style="width:14%"></i></div>
+        <div class="legend">陈屿 6 · 沈砚 5 · 苏禾 3</div>
+      </div>
+    </div>
+
+    <!-- 8 + 9 -->
+    <div class="row" style="gap:22px;align-items:stretch">
+      <div class="box" style="flex:1"><span class="no">8</span>
+        <div class="row" style="justify-content:space-between"><h2>任务租约与队列</h2><span><span class="chip">1 个活跃</span><span class="btn">+ 排麦预约</span></span></div>
+        <div class="big" style="margin:10px 0 6px">02:10</div>
+        <div class="bar"><i style="width:72%"></i></div>
+        <div class="muted" style="margin:6px 0">Claude / GPT · 5小时 · 多代理 /swarm · ~1.1%/分钟</div>
+        <div style="border-top:1px solid #000;padding-top:6px">错峰排麦队列 <span class="chip">1</span><br>林栖 · /goal 任务　<span class="btn">32:56</span> <span class="btn">取消预约</span></div>
+      </div>
+      <div class="box" style="flex:1"><span class="no">9a</span>
+        <div class="row" style="justify-content:space-between"><h2>违规与异常记录</h2><span class="chip">2</span></div>
+        <div class="hint">全员公开只读，管理员不可删</div>
+        <table><tr><td>近 7 天异常 <b>2</b></td><td>燃速校准异常 <b>0</b></td></tr><tr><td>14 天异常掉额 <b>3</b></td><td>版本受限设备 <b>0</b></td></tr></table>
+        <div class="box" style="border-width:1px;padding:6px 10px;margin-top:8px">周明 · <span class="chip">无权限使用尝试（已拦截）</span></div>
+        <div class="box" style="border-width:1px;padding:6px 10px;margin-top:6px">顾言 · <span class="chip">会话记录被清除</span></div>
+      </div>
+      <div class="box" style="flex:1"><span class="no">9b</span>
+        <h2>添加设备</h2>
+        <div class="hint">生成邀请发给成员，口令单独发送，默认 24 小时有效</div>
+        <div class="muted">▸ 有效期、批量邀请和指定成员</div>
+        <div class="btn solid" style="display:block;text-align:center;margin:12px 0">生成设备邀请</div>
+        <div class="muted">▸ 管理待使用的邀请</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">黑白线稿 · 按原控制台「总览」1:1 布局重画，只保留结构与文字。编号对应功能清单：1 提醒条 · 2 配额主面板 · 3 四项概要 · 4 用量趋势 · 5 家庭成员 · 6 模型配额 · 7 用量核对 · 8 任务租约 · 9 异常记录 / 添加设备</div>
+</div>
+</body>
+</html>
