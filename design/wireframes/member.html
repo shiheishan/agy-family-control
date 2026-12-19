@@ -19,6 +19,8 @@
 <script>
 const M = [{"n": "陈屿", "role": "管理员", "st": "ok", "stt": "在线 · v0.8.1", "use": 86.7, "uc": "bad", "dev": [["Win11 工作站", "0 分钟前", "ok"]], "pol": [30, 40, 45], "no": []}, {"n": "林栖", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 80, "uc": "warn", "dev": [["开发笔记本", "2 分钟前", "ok"]], "pol": [25, 35, 40], "no": ["Play 家庭库"]}, {"n": "沈砚", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 75, "uc": "warn", "dev": [["桌面终端", "4 分钟前", "ok"]], "pol": [20, 35, 40], "no": ["YouTube"]}, {"n": "苏禾", "role": "成员", "st": "warn", "stt": "空闲 · v0.8.1", "use": 60, "uc": "ok", "dev": [["便携本", "65 分钟前", "warn"]], "pol": [15, 30, 35], "no": ["Gemini Pro", "Play 家庭库"]}, {"n": "顾言", "role": "成员", "st": "none", "stt": "未安装插件", "use": 0, "uc": "ok", "dev": [], "pol": [10, 25, 30], "no": ["Google One", "YouTube", "Play 家庭库"]}, {"n": "周明", "role": "受限", "st": "none", "stt": "无需装机", "use": 0, "uc": "ok", "dev": [], "pol": [0, 0, 0], "no": ["Antigravity", "Gemini Pro"]}];
 const C = {"ok": "var(--ok)", "warn": "var(--warn)", "bad": "var(--bad)", "none": "#bbb"};
+const ANOM = {4: [["warn","会话记录被清除","12-18 10:58"]], 5: [["bad","无权限使用（已拦截）","12-18 12:38"]]};
+const mi = +new URLSearchParams(location.search).get("m") || 0;
 const RIGHTS = ["Antigravity","Google One","Gemini Pro","YouTube","Play 家庭库"];
 const m = M[+new URLSearchParams(location.search).get("m") || 0];
 const [f, e, t] = m.pol;
@@ -42,6 +44,7 @@ document.getElementById("root").innerHTML = `
     <div>
       <h2>账号权益</h2><div style="margin:8px 0 30px">${RIGHTS.map(r => `<span class="chip"${m.no.includes(r) ? ' style="color:#aaa;border-color:#ccc"' : ''}>${r} ${m.no.includes(r) ? '✕' : '✓'}</span>`).join("")}</div>
       <h2>设备</h2><table style="margin-bottom:30px">${m.dev.length ? m.dev.map(d => `<tr><td><span class="sdot" style="background:${C[d[2]]}"></span>${d[0]}</td><td class="muted">${d[1]}</td><td class="num"><span class="btn danger">吊销</span></td></tr>`).join("") : '<tr><td class="muted">还没有绑定设备</td><td class="num"><span class="btn">发设备邀请</span></td></tr>'}</table>
+      <h2>异常记录 <span class="muted" style="font-weight:400;font-size:12px">全员只读，管理员不能删</span></h2><table style="margin-bottom:30px">${(ANOM[mi]||[]).length ? ANOM[mi].map(a => `<tr><td><span class="sdot" style="background:var(--${a[0]})"></span>${a[1]}</td><td class="num muted">${a[2]}</td></tr>`).join("") : '<tr><td class="muted">近 7 天没有异常</td></tr>'}</table>
       <h2>管理</h2><div class="acts" style="margin-top:8px"><span class="btn">编辑</span><span class="btn">暂停</span><span class="btn">设为受限</span><span class="btn">设 6 位 PIN</span><span class="btn danger">移除席位</span></div>
     </div>
   </div>`;

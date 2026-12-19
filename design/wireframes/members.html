@@ -7,14 +7,14 @@
 .nm{font-size:17px}.seat .use{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 6px}.seat .use b{font-size:22px}
 .pbar{position:relative;height:10px;border-radius:5px;background:#e3e3e0}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
 .seat.empty{border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#555}
-.seat.empty b{font-size:18px;color:#000}</style></head>
+.seat.empty b{font-size:18px;color:#000}.seat .alert{margin-top:14px;padding-top:10px;border-top:1px dashed #000;font-size:12px}.seat .alert.bad{color:var(--bad)}.seat .alert.warn{color:var(--warn)}</style></head>
 <body><div class="page">
   <div class="head">
     <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
     <div class="navgroup"><a class="it on" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
     <div class="navgroup admin"><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
   </div>
-  <div class="titlebar"><h1>成员</h1><span class="muted">6 个席位</span><span class="sp"></span><span class="btn">批量设置弹性配额</span><span class="btn solid">生成设备邀请</span></div>
+  <div class="titlebar"><h1>成员</h1><span class="muted">6 个席位 · 近 7 天 2 条异常</span><span class="sp"></span><span class="btn">批量设置弹性配额</span><span class="btn solid">生成设备邀请</span></div>
   <div class="seats" id="seats">
 <a class="seat" href="member.html?m=0">
       <div class="top"><span class="av">陈</span><div style="flex:1"><b class="nm">陈屿</b><div class="muted"><span class="sdot" style="background:var(--ok)"></span>在线 · v0.8.1</div></div><span class="chip">管理员</span></div>
@@ -40,16 +40,15 @@
       <div class="top"><span class="av">顾</span><div style="flex:1"><b class="nm">顾言</b><div class="muted"><span class="sdot" style="background:#bbb"></span>未安装插件</div></div><span class="chip">成员</span></div>
       <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--ok)">0%</b></div>
       <div class="pbar"><i style="width:0%;background:var(--ok)"></i></div>
+          <div class="alert warn"><span class="sdot" style="background:var(--warn)"></span>1 条异常 · 会话记录被清除</div>
     </a>
 <a class="seat" href="member.html?m=5">
       <div class="top"><span class="av">周</span><div style="flex:1"><b class="nm">周明</b><div class="muted"><span class="sdot" style="background:#bbb"></span>无需装机</div></div><span class="chip">受限</span></div>
       <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--ok)">0%</b></div>
       <div class="pbar"><i style="width:0%;background:var(--ok)"></i></div>
+          <div class="alert bad"><span class="sdot" style="background:var(--bad)"></span>1 条异常 · 无权限使用（已拦截）</div>
     </a>
   </div>
-  <div class="section" id="anomalies" style="max-width:600px"><h2>异常记录</h2><div class="hint">全员只读，管理员不能删</div>
-    <table><tr><td><span class="sdot" style="background:var(--bad)"></span>周明 · 无权限使用（已拦截）</td><td class="muted num">12:38</td></tr>
-    <tr><td><span class="sdot" style="background:var(--warn)"></span>顾言 · 会话记录被清除</td><td class="muted num">10:58</td></tr></table></div>
 </div>
 <script>
 // Preview of an empty seat: members.html?empty=1

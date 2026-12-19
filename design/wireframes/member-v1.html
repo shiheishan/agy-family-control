@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 成员详情</title><link rel="stylesheet" href="pages.css?v=3" /><style>.back{text-decoration:none;color:#555}.who{display:flex;align-items:center;gap:16px;margin:14px 0 30px}
+.av{width:60px;height:60px;border-radius:50%;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}.big{font-size:40px;font-weight:700;line-height:1}
+.pbar{position:relative;height:14px;border-radius:7px;background:#e3e3e0;margin-top:10px}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.pbar s{position:absolute;top:-5px;bottom:-5px;width:2px;background:#000}.pbar s:nth-of-type(3) span{top:auto;bottom:100%;margin:0 0 4px}.pbar s span{position:absolute;top:100%;margin-top:4px;font-size:11px;white-space:nowrap;transform:translateX(-50%);color:#555;text-decoration:none}
+.rule{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:10px 0;border-top:1px solid #000}.rule b{font-size:18px}
+.acts .btn{margin:0 6px 8px 0}</style></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="it on" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
+  </div>
+  <a class="back" href="members.html">← 全部成员</a>
+  <div id="root"></div>
+</div>
+<script>
+const M = [{"n": "陈屿", "role": "管理员", "st": "ok", "stt": "在线 · v0.8.1", "use": 86.7, "uc": "bad", "dev": [["Win11 工作站", "0 分钟前", "ok"]], "pol": [30, 40, 45], "no": []}, {"n": "林栖", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 80, "uc": "warn", "dev": [["开发笔记本", "2 分钟前", "ok"]], "pol": [25, 35, 40], "no": ["Play 家庭库"]}, {"n": "沈砚", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 75, "uc": "warn", "dev": [["桌面终端", "4 分钟前", "ok"]], "pol": [20, 35, 40], "no": ["YouTube"]}, {"n": "苏禾", "role": "成员", "st": "warn", "stt": "空闲 · v0.8.1", "use": 60, "uc": "ok", "dev": [["便携本", "65 分钟前", "warn"]], "pol": [15, 30, 35], "no": ["Gemini Pro", "Play 家庭库"]}, {"n": "顾言", "role": "成员", "st": "none", "stt": "未安装插件", "use": 0, "uc": "ok", "dev": [], "pol": [10, 25, 30], "no": ["Google One", "YouTube", "Play 家庭库"]}, {"n": "周明", "role": "受限", "st": "none", "stt": "无需装机", "use": 0, "uc": "ok", "dev": [], "pol": [0, 0, 0], "no": ["Antigravity", "Gemini Pro"]}];
+const C = {"ok": "var(--ok)", "warn": "var(--warn)", "bad": "var(--bad)", "none": "#bbb"};
+const RIGHTS = ["Antigravity","Google One","Gemini Pro","YouTube","Play 家庭库"];
+const m = M[+new URLSearchParams(location.search).get("m") || 0];
+const [f, e, t] = m.pol;
+const polBlock = f === 0
+  ? '<div class="muted">受限席位，不能使用 AI 配额。</div>'
+  : `<div class="pbar"><i style="width:${m.use * f / 100}%;background:${C[m.uc]}"></i>
+       <s style="left:${f}%"><span>保底 ${f}%</span></s><s style="left:${e}%;opacity:.5"><span>弹性 ${e}%</span></s><s style="left:${t}%;opacity:.3"><span>尾盘 ${t}%</span></s></div>
+     <div style="height:28px"></div>
+     <div class="rule"><b>${f}%</b><div><b style="font-size:14px">保底</b>　无论家里其他人怎么用，你至少能用到全家池子的 ${f}%。</div></div>
+     <div class="rule"><b>${e}%</b><div><b style="font-size:14px">弹性</b>　全家池子还剩 60% 以上时，你可以多用到 ${e}%。</div></div>
+     <div class="rule"><b>${t}%</b><div><b style="font-size:14px">尾盘</b>　快重置时（5 小时窗口最后 45 分钟、本周最后 24 小时），池子还剩一半以上，就放宽到 ${t}%，免得浪费。</div></div>`;
+document.getElementById("root").innerHTML = `
+  <div class="who"><span class="av">${m.n[0]}</span><div><h1 style="margin:0;font-size:28px">${m.n} <span class="chip">${m.role}</span></h1>
+    <div class="muted"><span class="sdot" style="background:${C[m.st]}"></span>${m.stt}</div></div></div>
+  <div class="grid2">
+    <div>
+      <h2>个人额度已用</h2><div class="big" style="color:${C[m.uc]}">${m.use}%</div>
+      <div class="pbar"><i style="width:${m.use}%;background:${C[m.uc]}"></i></div>
+      <div class="section"><h2>能用多少</h2><div class="hint">占全家共享池的比例，四个池规则相同</div>${polBlock}</div>
+    </div>
+    <div>
+      <h2>账号权益</h2><div style="margin:8px 0 30px">${RIGHTS.map(r => `<span class="chip"${m.no.includes(r) ? ' style="color:#aaa;border-color:#ccc"' : ''}>${r} ${m.no.includes(r) ? '✕' : '✓'}</span>`).join("")}</div>
+      <h2>设备</h2><table style="margin-bottom:30px">${m.dev.length ? m.dev.map(d => `<tr><td><span class="sdot" style="background:${C[d[2]]}"></span>${d[0]}</td><td class="muted">${d[1]}</td><td class="num"><span class="btn danger">吊销</span></td></tr>`).join("") : '<tr><td class="muted">还没有绑定设备</td><td class="num"><span class="btn">发设备邀请</span></td></tr>'}</table>
+      <h2>管理</h2><div class="acts" style="margin-top:8px"><span class="btn">编辑</span><span class="btn">暂停</span><span class="btn">设为受限</span><span class="btn">设 6 位 PIN</span><span class="btn danger">移除席位</span></div>
+    </div>
+  </div>`;
+</script>
+</body></html>
