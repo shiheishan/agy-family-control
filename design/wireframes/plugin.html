@@ -2,8 +2,20 @@
 <html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AGY Family · 插件侧栏线稿</title><style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:13px/1.5 "PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif}
-.stage{display:flex;justify-content:center;padding:32px 16px 60px}
-.panel{width:460px;border:1.5px solid #000}
+.stage{padding:20px 24px 60px}.sizer{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.sizer .btn{cursor:pointer}
+.panel{margin:0 auto;width:100%;max-width:1180px;border:1.5px solid #000;container-type:inline-size}
+.g2,.g3,.g5,.kv2{display:grid;gap:12px}.g2>*,.g3>*,.g5>*{margin-bottom:0}.g2{margin-bottom:12px}
+.cell{border:1px solid #000;padding:8px 10px}.cell .sm{display:block}
+.hero{display:grid;gap:12px;margin-bottom:12px}.hero .ring{order:-1}.kv.cell{padding:8px 10px;border-top:1px solid #000}.hero .ring{margin:0}.hero table{align-self:center}
+.hd{display:flex;flex-direction:column;gap:8px}.hd .acts{margin:0}
+@container (min-width:720px){
+ .hd{flex-direction:row;align-items:center;justify-content:space-between}
+ .panel .tabs a{flex:none;padding:9px 18px}
+ .hero .ring{order:2}
+ .hero{grid-template-columns:1.4fr 1fr;border:1.5px solid #000;padding:14px 24px;background:repeating-linear-gradient(135deg,#fff 0 9px,#f1f1f1 9px 10px)}
+ .hero .ring{border:0;background:none;height:auto}.hero table{background:#fff}
+ .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+ .kv2{grid-template-columns:1fr 1fr;column-gap:24px}}
 .hd{padding:12px 14px;border-bottom:1.5px solid #000}
 .hd .t{display:flex;align-items:center;gap:8px}.logo{width:34px;height:34px;border:1.5px solid #000;border-radius:50%;flex:none}
 .hd h1{font-size:17px;margin:0}.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
@@ -26,26 +38,29 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
 .big{font-size:22px;font-weight:700}
 .kv{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ddd}.kv:first-of-type{border-top:0}
 .sub{border-top:1px dashed #000;margin-top:10px;padding-top:8px}
-.mem{border:1px solid #000;padding:10px;margin-bottom:10px}.av{width:34px;height:34px;border:1.5px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.mem{border:1px solid #000;padding:10px;margin-bottom:10px}.g2>.mem{margin-bottom:0}.av{width:34px;height:34px;border:1.5px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .tog{display:inline-block;width:32px;height:17px;border:1.5px solid #000;border-radius:9px;position:relative;flex:none;background:#000}.tog::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
 .field{border:1.5px solid #000;padding:5px 8px;margin:4px 0 8px}
 .msg{margin:8px 0}.bub{display:inline-block;border:1.5px solid #000;padding:5px 9px;max-width:85%}.me{text-align:right}.me .bub{background:#000;color:#fff;text-align:left}
 </style></head>
-<body><div class="stage"><div class="panel">
+<body><div class="stage"><div class="sizer"><span class="muted sm">预览宽度</span><span class="btn" data-w="420">窄 · 侧栏</span><span class="btn" data-w="760">中</span><span class="btn solid" data-w="">宽 · 全屏</span></div><div class="panel">
   <div class="hd">
-    <div class="t"><span class="logo"></span><div><div class="row"><h1>家庭配额与护栏控制</h1><span class="chip mono">v0.8.1</span><u class="sm muted">检查更新</u></div>
-      <div class="row sm muted">更新于 15:31 · LS v2.41.0 <span class="chip">● [家庭共享] 主开发号</span></div></div></div>
-    <div class="row" style="margin-top:8px"><span class="chip">● 家庭共享 · 实时推送</span><span class="btn">使用教程</span><span class="btn">◎</span><span class="btn">☾</span><span class="btn solid">中文</span><span class="btn">EN</span><span class="btn">↻ 刷新配额</span></div>
+    <div class="t"><span class="logo"></span><div><div class="row"><h1>家庭配额与护栏控制</h1><span class="chip mono">v0.8.3 · 检查更新</span></div>
+      <div class="row sm muted">更新于 02:11 · 待刷新　LS v2.42.0 <span class="chip">● [家庭共享] 主开发号</span></div></div></div>
+    <div class="row acts"><span class="chip">● 家庭共享</span><span class="btn">◎ 隐私遮蔽</span><span class="btn">☾ 跟随宿主</span><span class="btn">↗ 使用教程</span><span class="btn solid">中文</span><span class="btn">EN</span><span class="btn">↻ 刷新配额</span></div>
   </div>
-  <div class="tabs"><a href="#quota">配额</a><a href="#family">家庭成员<span class="badge">1</span></a><a href="#switch">账号</a><a href="#chat">群聊投票<span class="badge">1</span></a><a href="#privacy">绑定与安全</a></div>
+  <div class="tabs"><a href="#quota">配额</a><a href="#family">家庭成员<span class="badge">4</span></a><a href="#switch">账号</a><a href="#chat">群聊投票</a><a href="#privacy">绑定与安全</a></div>
 
   <!-- 配额 -->
   <section class="tab" id="quota">
-    <div class="ring"><div class="c"><span>✦ Gemini</span><b>86%</b><span>5 小时剩余</span><span class="sm muted">12/19 16:04 重置</span></div></div>
+    <div class="hero">
     <table><tr><th>模型池</th><th>5 小时</th><th>本周</th></tr>
       <tr><td><b>Gemini</b></td><td><b class="big">86%</b><div class="bar"><i style="width:86%"></i></div></td><td><b class="big">74%</b><div class="bar"><i style="width:74%"></i></div></td></tr>
       <tr><td><b>Claude / GPT</b></td><td><b class="big">42%</b><div class="bar"><i style="width:42%"></i></div></td><td><b class="big">31%</b><div class="bar"><i style="width:31%"></i></div></td></tr></table>
-    <div class="box" style="margin-top:12px;border-width:2.5px"><div class="row"><b>⚠ 检测到共享池未归因差额</b><span class="sp"></span><u class="sm muted">仅本面板收起</u></div>
+    <div class="ring"><div class="c"><span>✦ Gemini</span><b>86%</b><span>5 小时剩余</span><span class="sm muted">12/19 16:04 重置</span></div></div>
+    </div>
+    <div class="box row"><b>Gemini 模型 · 周限额（7天滚动）</b><span class="sp"></span><span class="btn">恢复提示</span></div>
+    <div class="box" style="border-width:2.5px"><div class="row"><b>⚠ 检测到共享池未归因差额</b><span class="sp"></span><u class="sm muted">仅本面板收起</u></div>
       <div>Claude / GPT 第三方模型 · 5小时限额：官方已用 58.0% / 插件上报 38.0% / 未归因 20.0%。</div>
       <div class="sm muted">配额采样 — · 最近同步 — · 家庭同步待确认 · 本机待传 —</div></div>
     <div class="box"><div class="row"><h2>● 同伴重任务运行中 (1)</h2><span class="sp"></span><span class="chip">180s 租约</span></div>
@@ -54,6 +69,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div class="hint" style="margin-top:6px">同组共享池正运行重任务，建议错峰并发。</div></div>
     <div class="row" style="margin-bottom:12px"><span class="sm muted">仅统计 Antigravity 额度与付费积分，绝不自动切换模型。</span><span class="sp"></span><span class="btn">⧉ 复制状态卡</span></div>
 
+    <div class="g2">
     <div class="box"><div class="row"><h2>Gemini 模型池</h2><span class="sp"></span><span class="chip">L1 充裕</span></div><div class="hint">Gemini Pro / Flash 等 Google 模型</div>
       <div class="row"><b>5小时限额</b><span class="sp"></span><span class="btn sm">🔔 重置提醒</span></div>
       <div class="row"><span class="big">86%</span><span class="muted">剩余 / 已用 14%</span><span class="sp"></span><span class="sm muted">4小时 44分后 · 今日 16:04</span></div>
@@ -78,19 +94,21 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div class="sub"><div class="row"><b>Claude/GPT 5小时 · 个人已用（估算）</b><span class="sp"></span><b>88.0%</b></div>
         <div class="bar" style="margin:6px 0"><i style="width:88%"></i></div>
         <div class="sm muted">占家庭总池 · 已用 / 上限 22% / 25%　池紧收紧回 25% 保底 (&lt;60%)</div><div class="sm muted">本轮破限至 50% · 仅限 5 小时，限一次</div></div></div>
+    </div>
 
     <div class="box"><div class="row"><h2>付费 AI 积分</h2><span class="sp"></span><span class="chip">Google AI Ultra</span></div><div class="hint">与基础配额分开统计，不含 Flow 积分。</div>
-      <div class="kv"><span>可用积分</span><b class="big">920</b></div><div class="kv"><span>月度基准</span><b>1000</b></div><div class="kv"><span>订阅档位</span><b>Google AI Ultra</b></div>
-      <div class="bar" style="margin-top:6px"><i style="width:92%"></i></div><div class="sm muted" style="margin-top:4px">不含 Flow 积分。</div></div>
+      <div class="g3"><div class="cell"><span class="sm muted">可用积分</span><b class="big mono">920</b></div><div class="cell"><span class="sm muted">月度基准</span><b class="mono">1000</b></div><div class="cell"><span class="sm muted">订阅档位</span><b>Google AI Ultra</b></div></div>
+      <div class="bar" style="margin-top:10px"><i style="width:92%"></i></div><div class="sm muted" style="margin-top:4px">不含 Flow 积分。</div></div>
 
     <div class="box"><div class="row"><h2>本机会话与缓存节省</h2><span class="sp"></span><span class="chip">仅存本机</span></div>
-      <div class="kv"><span>上下文窗口</span><b>48.2k tokens</b></div><div class="kv"><span>缓存命中</span><b>78%</b></div><div class="kv"><span>活跃租约</span><b>1</b></div><div class="kv"><span>缓存节省</span><b>$0.42 / ¥3.05</b></div><div class="kv"><span>限流 / 安全提醒</span><b>0 次异常</b></div></div>
+      <div class="g5" style="margin-top:8px"><div class="cell"><span class="sm muted">上下文窗口</span><b class="mono">48.2k tokens</b></div><div class="cell"><span class="sm muted">缓存命中</span><b class="mono">78%</b></div><div class="cell"><span class="sm muted">活跃租约</span><b class="mono">1</b></div><div class="cell"><span class="sm muted">缓存节省</span><b class="mono">$0.42 / ¥3.05</b></div><div class="cell"><span class="sm muted">限流 / 安全提醒</span><b class="mono">0 次异常</b></div></div></div>
 
     <div class="box"><div class="row"><h2>省流胶囊与对话快捷动作</h2><span class="sp"></span><u class="sm">全局侧栏</u></div><div class="hint">按需附加到下一条消息，不改历史对话。</div>
-      <div class="kv"><div><b>Gemini 周限额</b><div class="sm muted">已用 26.0% / 进度 48.8% (-22.8%)</div></div><div style="text-align:right"><span class="chip">余量充裕</span><div class="sm muted">预计可用 10.2 天</div></div></div>
-      <div class="kv"><div><b>Claude/GPT 周限额</b><div class="sm muted">已用 69.0% / 进度 23.8% (+45.2%)</div></div><div style="text-align:right"><span class="chip">消耗偏快</span><div class="sm muted">预计可用 1.1 天</div></div></div>
+      <div class="g2" style="margin:0"><div class="kv cell"><div><b>Gemini 周限额</b><div class="sm muted">已用 26.0% / 进度 48.8% (-22.8%)</div></div><div style="text-align:right"><span class="chip">余量充裕</span><div class="sm muted">预计可用 10.2 天</div></div></div>
+      <div class="kv cell"><div><b>Claude/GPT 周限额</b><div class="sm muted">已用 69.0% / 进度 23.8% (+45.2%)</div></div><div style="text-align:right"><span class="chip">消耗偏快</span><div class="sm muted">预计可用 1.1 天</div></div></div></div>
       <div class="row" style="margin-top:8px"><span class="btn">开启省流胶囊</span><span class="sm muted">全局视图未绑定对话。</span></div></div>
 
+    <div class="g2">
     <div class="box"><div class="row"><h2>Swarm 任务树成本</h2><span class="sp"></span><span class="btn">刷新成本</span></div><div class="hint">按根会话汇总子代理消耗（仅存本机）。</div>
       <div class="kv"><div><b class="mono">root-swarm</b> · 18 步<div class="sm muted">思考 36.0k · 压缩 12.0k</div></div><b>142.0k · $1.85 / ¥13.41</b></div>
       <div class="bar" style="margin-bottom:6px"><i style="width:70%"></i></div>
@@ -100,6 +118,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
     <div class="box"><div class="row"><h2>重任务排麦预约</h2><span class="sp"></span><span class="btn">刷新队列</span></div><div class="hint">大型 /swarm 前先登记时段，减少撞车。</div>
       <div class="row"><span class="field" style="flex:1;margin:0">Claude/GPT 5小时 ▾</span><span class="field" style="margin:0">30 分钟 ▾</span><span class="btn solid">登记排麦</span></div>
       <div class="sm muted" style="margin-top:8px">当前无排麦预约。</div></div>
+    </div>
   </section>
 
   <!-- 家庭成员 -->
@@ -110,7 +129,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div>有 Antigravity 权限但未安装插件：周远 (lia***@example.com)</div></div>
     <div class="box"><div class="row"><h2>家庭成员与权限 · 当前家庭 <span class="mono">4f8c2a10</span></h2><span class="sp"></span><span class="btn">↻ 刷新成员</span></div>
       <div class="hint">最近 30 分钟有对话记录的成员显示在线。列表每 30 分钟刷新一次。</div>
-      <div id="mems"></div></div>
+      <div id="mems" class="g2" style="margin:0"></div></div>
     <div class="box"><div class="row"><h2>公平与安全动态</h2><span class="sp"></span><span class="badge">1</span></div><div class="hint">越权使用或插件异常均对全组公开，无法隐藏。</div>
       <div class="kv"><div><span class="chip">成员</span> 苏禾 (sam***@example.org)<div class="sm muted">无权限尝试使用 Antigravity · Claude/GPT 5小时</div></div><span class="sm muted">12-19 10:57:29</span></div></div>
   </section>
@@ -123,7 +142,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div class="row"><span class="btn">↻ 刷新账号</span><span class="btn">切号指引</span></div></div>
     <div class="box"><h2>本机已记录账号</h2><div class="hint">仅保存配额快照，不读取账号密码或登录凭据。</div>
       <div class="row" style="margin-bottom:10px"><span class="btn solid">全部池</span><span class="btn">完整邮箱</span><span class="sp"></span><span class="btn solid">5小时</span><span class="btn">周限额</span></div>
-      <div id="accts"></div></div>
+      <div id="accts" class="g2" style="margin:0"></div></div>
   </section>
 
   <!-- 群聊投票 -->
@@ -132,6 +151,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
     <div class="box" style="border-width:2.5px"><div class="row"><b>⚠ 检测到共享池未归因差额</b><span class="sp"></span><u class="sm muted">仅本面板收起</u></div>
       <div>Claude / GPT 第三方模型 · 5小时限额：官方已用 58.0% / 插件上报 38.0% / 未归因 20.0%。</div>
       <div class="sm muted">配额采样 — · 最近同步 — · 家庭同步待确认 · 本机待传 —</div></div>
+    <div class="g2">
     <div class="box"><div class="row"><h2>临时提额投票</h2><span class="sp"></span><span class="btn">↻ 刷新投票</span></div><div class="hint">仅限有 Antigravity 权限成员投票，过半即生效。</div>
       <div class="mem"><div class="row"><span>Claude / GPT 第三方模型 · 5小时限额 <b class="mono">+20%</b></span><span class="sp"></span><span class="chip">待表决</span></div>
         <div class="row sm"><span>申请人: <b>陈漫</b></span><span class="sp"></span><span>当前余量: <b>42%</b></span></div>
@@ -145,6 +165,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div class="sm muted">追加幅度</div><div class="field">+20% 加额 ▾</div>
       <div class="sm muted">加密用途（可选）</div><div class="field muted" style="height:56px">例如：发版前完成回归验证</div>
       <span class="btn solid">提交申请</span></div>
+    </div>
     <div class="box"><div class="row"><h2>家庭加密群聊</h2><span class="sp"></span><span class="btn">↻ 刷新消息</span></div><div class="hint">端到端加密，与网页端实时同步。</div>
       <div class="row" style="margin-bottom:8px"><span class="btn solid">家庭主协同群 (3 人)</span><span class="btn">发版冲刺小组 (2 人)</span><span class="btn">+ 新建群聊</span></div>
       <div class="row sm muted">成员：<span class="chip">林晨</span><span class="chip">陈漫</span><span class="chip">周远</span></div>
@@ -165,11 +186,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px s
       <div id="togs"></div></div>
     <div class="box"><div class="row"><h2>隐私与同步状态</h2><span class="sp"></span><span class="chip">隐私保护正常</span></div>
       <div class="hint">不上传对话、代码与邮箱，仅同步加密计数。</div>
-      <div class="kv"><span>同步模式</span><b>云端加密同步</b></div>
+      <div class="kv2"><div class="kv"><span>同步模式</span><b>云端加密同步</b></div>
       <div class="kv"><span>同步地址</span><span class="mono">https://agy-api.example.com</span></div>
       <div class="kv"><span>家庭组</span><span class="mono">4f8c2a10...9e3b</span></div>
       <div class="kv"><span>匿名 ID</span><span class="mono">8c31f0a92d...41be7c</span></div>
-      <div class="kv"><span>设备 ID</span><span class="mono">7d91b204...c41a</span></div>
+      <div class="kv"><span>设备 ID</span><span class="mono">7d91b204...c41a</span></div></div>
       <div class="row" style="margin-top:8px"><span class="chip mono">e2ee_strict</span><span class="sp"></span><span class="btn">加入其他家庭</span></div></div>
     <div class="box dash row"><b>▸ 更多诊断与运维</b><span class="sp"></span><span class="sm muted">低频工具</span></div>
   </section>
@@ -196,5 +217,6 @@ const TG=[["免费池 ≤1% 防扣硬锁","防止误扣付费积分 (Zero-Credit
 document.getElementById("togs").innerHTML=TG.map(t=>`<div class="kv" style="align-items:center"><div><b>${t[0]}</b><div class="sm muted">${t[1]}</div></div><span class="tog"></span></div>`).join("");
 function show(){const id=(location.hash||"#quota").slice(1);document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}
 addEventListener("hashchange",show);show();
+document.querySelectorAll(".sizer [data-w]").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".panel").style.maxWidth=b.dataset.w?b.dataset.w+"px":"";document.querySelectorAll(".sizer [data-w]").forEach(x=>x.classList.toggle("solid",x===b))}));
 </script>
 </body></html>
