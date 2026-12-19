@@ -2,19 +2,24 @@
 <html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AGY Family · 设置</title><link rel="stylesheet" href="pages.css" /><style>.snav{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;border-left:1.5px solid #000}
 .snav a{padding:6px 12px;text-decoration:none}.snav a.on{font-weight:700;border-left:4px solid #000;margin-left:-2.5px}
-section{margin-bottom:40px}.tog{display:inline-block;width:34px;height:18px;border:1.5px solid #000;border-radius:9px;position:relative}.tog::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#000}</style></head>
+section{margin-bottom:40px}.tog{cursor:pointer;display:inline-block;width:34px;height:18px;border:1.5px solid #000;border-radius:9px;position:relative}.tog::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#000}.tog.on{background:#000}.tog.on::after{left:17px;background:#fff}</style></head>
 <body><div class="page">
   <div class="head">
     <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
     <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
     <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it on" href="settings.html">设置</a></div>
     <span style="flex:1"></span>
-    <span class="btn">更多 ▾</span>
+    
   </div>
   <div class="titlebar"><h1>设置</h1></div>
   <div class="cols" style="grid-template-columns:170px 1fr;gap:40px">
-    <nav class="snav"><a href="#n1" class="on">通知推送</a><a href="#n2">桌面提醒</a><a href="#n3">密钥箱</a><a href="#n4">配额池校准</a><a href="#n5">插件版本</a><a href="#n6">操作记录</a></nav>
+    <nav class="snav"><a href="#n0" class="on">显示与隐私</a><a href="#n1">通知推送</a><a href="#n2">桌面提醒</a><a href="#n3">密钥箱</a><a href="#n4">配额池校准</a><a href="#n5">插件版本</a><a href="#n6">操作记录</a><a href="#n7">账号</a></nav>
     <div>
+      <section id="n0"><h2>显示与隐私</h2>
+        <table><tr><td>主题</td><td class="muted"></td><td class="num"><span class="seg"><span class="on">浅色</span><span>深色</span><span>跟随系统</span></span></td></tr>
+        <tr><td>防窥模糊</td><td class="muted">遮住名字，方便截图或投屏</td><td class="num"><span class="tog"></span></td></tr>
+        <tr><td>匿名占比视图</td><td class="muted">名字换成「成员 1、2、3」</td><td class="num"><span class="tog"></span></td></tr>
+        <tr><td>复制状态卡</td><td class="muted">脱敏配额摘要，可以直接发到群里</td><td class="num"><span class="btn">复制</span></td></tr></table></section>
       <section id="n1"><div class="titlebar"><h2>通知推送</h2><span class="muted">只推事件类型、剩余比例和重置时间，不带邮箱、昵称或聊天内容</span><span class="sp"></span><span class="btn">+ 添加渠道</span></div>
         <table><tr><td><span class="sdot" style="background:var(--ok)"></span><b>家庭通知 Telegram Bot</b></td><td><span class="chip">提额申请</span><span class="chip">池余量阈值</span><span class="chip">配额重置</span><span class="chip">续费提醒</span></td><td class="num"><span class="btn">测试</span> <span class="btn">停用</span> <span class="btn danger">删除</span></td></tr>
         <tr><td><span class="sdot" style="background:var(--ok)"></span><b>家庭自动化 Webhook</b></td><td><span class="chip">核对告警</span><span class="chip">付费额度变动</span><span class="chip">排麦到号</span></td><td class="num"><span class="btn">测试</span> <span class="btn">停用</span> <span class="btn danger">删除</span></td></tr></table></section>
@@ -37,6 +42,7 @@ section{margin-bottom:40px}.tog{display:inline-block;width:34px;height:18px;bord
         <table><tr><td>12-18 14:05</td><td>调整配额策略</td><td>陈屿</td><td class="num muted">#11</td></tr>
         <tr><td>12-18 12:50</td><td>更新加密台账 / 公约</td><td>陈屿</td><td class="num muted">#10</td></tr>
         <tr><td>12-18 08:20</td><td>新增推送渠道</td><td>陈屿</td><td class="num muted">#9</td></tr></table></section>
+      <section id="n7"><h2>账号</h2><table><tr><td>当前登录</td><td class="muted">陈屿 · 主号</td><td class="num"><span class="btn danger">退出登录</span></td></tr></table></section>
     </div></div>
-</div><script src="more.js"></script>
+</div><script>document.querySelectorAll(".tog").forEach(x=>x.addEventListener("click",()=>x.classList.toggle("on")));document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{if(e.target.parentElement!==g)return;g.querySelectorAll("span").forEach(s=>s.classList.toggle("on",s===e.target))}));</script>
 </body></html>

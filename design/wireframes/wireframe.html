@@ -138,7 +138,7 @@
     <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
     <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
     <span style="flex:1"></span>
-    <span class="btn">更多 ▾</span>
+    
   </div>
 
   <div class="stack" style="margin-top:22px">
@@ -264,7 +264,6 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
   document.querySelectorAll('table[data-m]').forEach(tb => tb.hidden = tb.dataset.m !== b.dataset.m);
 }));
 </script>
-<script src="more.js"></script>
 <script>document.querySelector(".refresh").addEventListener("click",e=>{const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");});</script>
 </body>
 </html>

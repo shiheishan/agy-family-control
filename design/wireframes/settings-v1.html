@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 设置</title><link rel="stylesheet" href="pages.css" /><style>.snav{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;border-left:1.5px solid #000}
+.snav a{padding:6px 12px;text-decoration:none}.snav a.on{font-weight:700;border-left:4px solid #000;margin-left:-2.5px}
+section{margin-bottom:40px}.tog{display:inline-block;width:34px;height:18px;border:1.5px solid #000;border-radius:9px;position:relative}.tog::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#000}</style></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it on" href="settings.html">设置</a></div>
+    <span style="flex:1"></span>
+    <span class="btn">更多 ▾</span>
+  </div>
+  <div class="titlebar"><h1>设置</h1></div>
+  <div class="cols" style="grid-template-columns:170px 1fr;gap:40px">
+    <nav class="snav"><a href="#n1" class="on">通知推送</a><a href="#n2">桌面提醒</a><a href="#n3">密钥箱</a><a href="#n4">配额池校准</a><a href="#n5">插件版本</a><a href="#n6">操作记录</a></nav>
+    <div>
+      <section id="n1"><div class="titlebar"><h2>通知推送</h2><span class="muted">只推事件类型、剩余比例和重置时间，不带邮箱、昵称或聊天内容</span><span class="sp"></span><span class="btn">+ 添加渠道</span></div>
+        <table><tr><td><span class="sdot" style="background:var(--ok)"></span><b>家庭通知 Telegram Bot</b></td><td><span class="chip">提额申请</span><span class="chip">池余量阈值</span><span class="chip">配额重置</span><span class="chip">续费提醒</span></td><td class="num"><span class="btn">测试</span> <span class="btn">停用</span> <span class="btn danger">删除</span></td></tr>
+        <tr><td><span class="sdot" style="background:var(--ok)"></span><b>家庭自动化 Webhook</b></td><td><span class="chip">核对告警</span><span class="chip">付费额度变动</span><span class="chip">排麦到号</span></td><td class="num"><span class="btn">测试</span> <span class="btn">停用</span> <span class="btn danger">删除</span></td></tr></table></section>
+      <section id="n2"><h2>桌面提醒与免打扰</h2>
+        <table><tr><td>浏览器桌面提醒</td><td class="muted">新投票、排麦到号、群聊消息</td><td class="num"><span class="tog"></span></td></tr>
+        <tr><td>免打扰时段</td><td><span class="field">23:00</span> – <span class="field">08:00</span></td><td class="num"><span class="tog"></span></td></tr>
+        <tr><td>专注静音</td><td class="muted">静音 1 小时</td><td class="num"><span class="btn">开始</span></td></tr></table></section>
+      <section id="n3"><div class="titlebar"><h2>密钥箱</h2><span class="chip ok">已解锁</span><span class="sp"></span><span class="muted">自动锁定</span><span class="field" style="min-width:60px">15 分钟 ▾</span></div>
+        <table><tr><td>家庭组 ID</td><td class="muted">00000000-0000-4000-8000-000000000000</td><td></td></tr>
+        <tr><td>家庭共享口令</td><td>••••••••••••••••</td><td class="num"><span class="btn">显示</span></td></tr>
+        <tr><td>私有群聊设备密钥</td><td class="muted">登记后可加入私有加密群聊</td><td class="num"><span class="btn">生成并登记</span></td></tr></table>
+        <div style="margin-top:10px"><span class="btn">轮换双密钥</span> <span class="btn danger">锁定并清除内存</span></div></section>
+      <section id="n4"><div class="titlebar"><h2>配额池校准</h2><span class="muted">满池参考金额，用来把花费折算成占比</span></div>
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px"><div class="card"><div class="titlebar" style="margin:0"><b>Claude / GPT · 5 小时</b><span class="sp"></span><span class="chip ok">已校准 · 14 样本</span></div><div style="font-size:22px;font-weight:700;margin:6px 0">$320</div><span class="btn">设定基准</span> <span class="btn">恢复自动</span></div><div class="card"><div class="titlebar" style="margin:0"><b>Claude / GPT · 本周</b><span class="sp"></span><span class="chip ok">已校准 · 8 样本</span></div><div style="font-size:22px;font-weight:700;margin:6px 0">$1,650</div><span class="btn">设定基准</span> <span class="btn">恢复自动</span></div><div class="card"><div class="titlebar" style="margin:0"><b>Gemini · 5 小时</b><span class="sp"></span><span class="chip ok">已校准 · 9 样本</span></div><div style="font-size:22px;font-weight:700;margin:6px 0">$240</div><span class="btn">设定基准</span> <span class="btn">恢复自动</span></div><div class="card"><div class="titlebar" style="margin:0"><b>Gemini · 本周</b><span class="sp"></span><span class="chip warn">校准中 · 2 样本</span></div><div style="font-size:22px;font-weight:700;margin:6px 0">$800</div><span class="btn">设定基准</span> <span class="btn">恢复自动</span></div></div>
+        <details style="margin-top:12px"><summary class="muted">▸ 模型单价（5 个模型 · 价目 v3）　立即同步价目</summary></details></section>
+      <section id="n5"><h2>插件版本</h2>
+        <table><tr><td>最低插件版本</td><td><span class="field">0.7.0</span></td><td class="muted">低于此版本的设备需升级后才能同步</td></tr>
+        <tr><td>可信构建白名单</td><td class="muted">0 条（不限制）</td><td class="num"><span class="btn">编辑</span></td></tr></table></section>
+      <section id="n6"><h2>操作记录</h2>
+        <table><tr><td>12-18 14:05</td><td>调整配额策略</td><td>陈屿</td><td class="num muted">#11</td></tr>
+        <tr><td>12-18 12:50</td><td>更新加密台账 / 公约</td><td>陈屿</td><td class="num muted">#10</td></tr>
+        <tr><td>12-18 08:20</td><td>新增推送渠道</td><td>陈屿</td><td class="num muted">#9</td></tr></table></section>
+    </div></div>
+</div><script src="more.js"></script>
+</body></html>
