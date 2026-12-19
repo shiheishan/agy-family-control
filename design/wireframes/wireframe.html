@@ -127,6 +127,9 @@
   .refresh.spin svg { animation: spin .8s linear; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .head > .navgroup:not(.admin) { margin-left: auto; }
+  .head > .navgroup { border: 0; gap: 4px; }
+  .head > .navgroup + .navgroup { margin-left: 28px; }
+  .head .navgroup a.it { border-left: 0; font-size: 17px; padding: 6px 12px; }
   .tool .big { font-size: 26px; }
 </style>
 </head>
@@ -136,8 +139,8 @@
   <!-- Header -->
   <div class="box head">
     <a class="brand" href="wireframe.html" title="回到总览">AGY Family</a>
-    <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
-    <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
+    <div class="navgroup"><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
   </div>
 
   <div class="stack" style="margin-top:22px">
