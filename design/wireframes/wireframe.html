@@ -122,6 +122,10 @@
   .ob-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: color-mix(in srgb, var(--c) 70%, #fff); }
   .ob-bar s { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: #222; border-radius: 1px; }
   .ob-bar:hover::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 10px); white-space: nowrap; background: #fff; color: #000; border: 1px solid #bbb; box-shadow: 0 2px 6px #0002; font-size: 13px; padding: 4px 10px; z-index: 5; }
+  .refresh { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 6px; border: 1.5px solid #000; border-radius: 50%; background: #fff; cursor: pointer; }
+  .refresh:hover { background: #000; color: #fff; }
+  .refresh.spin svg { animation: spin .8s linear; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .tool .big { font-size: 26px; }
 </style>
 </head>
@@ -134,7 +138,7 @@
     <div class="navgroup"><a class="lab" href="wireframe.html" title="回到总览">日常</a><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
     <div class="navgroup admin"><span class="lab">管理</span><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
     <span style="flex:1"></span>
-    <span class="btn">刷新</span><span class="btn">更多 ▾</span>
+    <span class="btn">更多 ▾</span>
   </div>
 
   <div class="stack" style="margin-top:22px">
@@ -147,7 +151,7 @@
         <div class="row" style="align-items:center;margin:4px 0 12px">
           <b style="font-size:20px">星屿家庭 AI 共享组 ▾</b><span class="chip">主号</span>
           <span class="dots" title="成员在线状态"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
-          <span style="flex:1"></span><span class="muted" style="font-size:12px">已同步 12:58</span>
+          <span style="flex:1"></span><span class="muted" style="font-size:12px">已同步 12:58</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         </div>
 
         <details class="mdl" name="mdl" open>
@@ -261,5 +265,6 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 }));
 </script>
 <script src="more.js"></script>
+<script>document.querySelector(".refresh").addEventListener("click",e=>{const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");});</script>
 </body>
 </html>
