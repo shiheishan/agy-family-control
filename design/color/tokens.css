@@ -88,8 +88,74 @@ td { border-top: 1px solid var(--line); }
 .stack > .row:last-child > .box { background: #fff; border: 1px solid var(--line) !important; border-radius: 14px; padding: 16px 18px !important; }
 
 /* 趋势图 */
-.stack svg path { stroke: var(--blue); }
-.stack svg line[stroke-dasharray="6 4"] { stroke: var(--ink-3); }
-.stack svg text { fill: var(--ink-3); }
-.stack svg line[stroke="#000"] { stroke: var(--line); }
-.stack svg g[stroke="#000"] { stroke: var(--line); }
+svg path[stroke="#000"] { stroke: var(--blue); }
+svg line[stroke="#000"], svg g[stroke="#000"] { stroke: var(--line); }
+svg line[stroke-dasharray="6 4"] { stroke: var(--ink-3); }
+svg text, svg g[fill="#555"] { fill: var(--ink-3); }
+
+/* ===== 其余页面共用 ===== */
+.titlebar h1 { letter-spacing: -.3px; }
+.card { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.field { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.seg span { color: var(--ink-2); }
+.seg span.on { background: var(--blue); color: #fff; }
+.chip.ok { background: color-mix(in srgb, var(--ok) 12%, #fff); color: var(--ok); }
+.chip.warn { background: color-mix(in srgb, var(--warn) 14%, #fff); color: var(--warn); }
+.chip.bad { background: color-mix(in srgb, var(--bad) 12%, #fff); color: var(--bad); }
+.link { color: var(--ink-2); }
+.link:hover { color: var(--blue); }
+.i { border-color: var(--ink-3); color: var(--ink-3); }
+u { text-decoration-color: var(--ink-3); }
+
+/* 头像 */
+.av { border: 0 !important; background: color-mix(in srgb, var(--blue) 12%, #fff); color: var(--blue); }
+
+/* 成员卡片 */
+.seat { border: 1px solid var(--line) !important; border-radius: 14px; background: #fff; transition: box-shadow .15s, border-color .15s; }
+.seat:hover { background: #fff !important; border-color: color-mix(in srgb, var(--blue) 40%, var(--line)) !important; box-shadow: 0 6px 18px rgba(28, 34, 48, .07); }
+.seat .alert { border-top: 1px dashed var(--line) !important; }
+.seat.empty { border: 1.5px dashed var(--ink-3) !important; }
+.pbar { background: var(--soft) !important; }
+.pbar s { background: var(--ink) !important; }
+
+/* 成员详情 */
+.back { color: var(--ink-2) !important; }
+.back:hover { color: var(--blue) !important; }
+.rule { border-top-color: var(--line) !important; }
+
+/* 群聊 */
+.cols[style*="border:1px solid #ddd"] { border-color: var(--line) !important; border-radius: 14px; overflow: hidden; background: #fff; }
+.cols > div[style*="border-right:1px solid #ddd"] { border-right-color: var(--line) !important; background: var(--bg); }
+.room { border-bottom-color: var(--line) !important; cursor: pointer; }
+.room.on { border-left-color: var(--blue) !important; background: #fff; }
+.vote { background: color-mix(in srgb, var(--blue) 6%, #fff) !important; border-bottom-color: var(--line) !important; }
+.pips i { border: 0 !important; border-radius: 4px; background: var(--line); }
+.pips i.y { background: var(--blue); }
+.pips i.need { box-shadow: inset -3px 0 0 var(--warn); }
+.bubble { background: var(--soft) !important; border-radius: 12px; }
+.msg.me .bubble { background: var(--blue) !important; color: #fff; }
+.tpl .pop { border-color: var(--line) !important; border-radius: 12px; }
+div[style*="border-top:1px solid #ddd"] { border-top-color: var(--line) !important; }
+.rules { border-top-color: var(--line) !important; }
+
+/* 统计：Gemini 浅蓝，Claude / GPT 深蓝，未知紫色斜纹 */
+.sbar { border-radius: 4px; background: var(--soft); overflow: hidden; }
+.sbar i { background: var(--blue) !important; }
+.sbar i[style*="#888"] { background: color-mix(in srgb, var(--blue) 40%, #fff) !important; }
+.sbar i.hatch, .sw.hatch { background: repeating-linear-gradient(45deg, var(--unk) 0 2px, #fff 2px 5px) !important; border: 1px solid var(--unk) !important; }
+.sw[style*="#888"] { background: color-mix(in srgb, var(--blue) 40%, #fff) !important; border-radius: 2px; }
+.sw[style*="#000"] { background: var(--blue) !important; border-radius: 2px; }
+.who td, .who tr:first-child td { border-top-color: var(--line) !important; }
+
+/* 账本：注意事项用图标里的黄色做底 */
+details[style*="#fbf3e0"] { background: color-mix(in srgb, var(--yellow) 18%, #fff) !important; border-radius: 10px; }
+
+/* 设置 */
+.snav a { color: var(--ink-2); border-radius: 0 6px 6px 0; }
+.snav a:hover { background: var(--soft) !important; color: var(--ink); }
+.snav a.on { color: var(--ink); border-left-color: var(--blue) !important; }
+.r { border-top-color: var(--line) !important; }
+.tog { border-color: var(--ink-3) !important; background: #fff; transition: background .15s; }
+.tog::after { background: var(--ink-3) !important; transition: left .15s; }
+.tog.on { background: var(--blue) !important; border-color: var(--blue) !important; }
+.tog.on::after { background: #fff !important; }

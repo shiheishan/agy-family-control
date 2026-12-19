@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 设置</title><link rel="stylesheet" href="../pages.css?v=3" /><style>
+.wrap{display:grid;grid-template-columns:180px minmax(0,680px);gap:56px;margin-top:8px}
+.snav{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.snav .grp{font-size:11px;color:#777;margin:18px 0 6px;padding-left:13px}.snav .grp:first-child{margin-top:0}
+.snav a{padding:6px 10px;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.snav a:hover{background:#f3f3f3}.snav a.on{font-weight:700;border-left-color:#000}
+section{display:none}section.on{display:block}
+section h2{font-size:20px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.r{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #e3e3e3}
+.r:first-of-type{border-top:0}.r .l{flex:1;min-width:0}.r .l b{font-weight:500;font-size:14px}
+.r .l small{display:block;color:#777;font-size:12px;margin-top:2px}
+.tog{cursor:pointer;display:inline-block;width:36px;height:20px;border:1.5px solid #000;border-radius:10px;position:relative;flex:none}.tog::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#000}.tog.on{background:#000}.tog.on::after{left:18px;background:#fff}
+.link{font-size:12px;color:#777;text-decoration:underline;cursor:pointer}.link.bad{color:var(--bad)}
+.i{display:inline-flex;width:16px;height:16px;border:1px solid #999;border-radius:50%;font-size:10px;color:#777;align-items:center;justify-content:center;cursor:help;font-weight:400}
+.cal{width:100%;border-collapse:collapse}.cal td,.cal th{border-top:1px solid #e3e3e3;padding:12px 6px}.cal th{border:0;font-size:12px}
+.cal td.v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}.cal td.v:hover{background:#f3f3f3}
+.av{width:40px;height:40px;border-radius:50%;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+</style><link rel="stylesheet" href="tokens.css" /></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="overview.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="it" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it on" href="settings.html">设置</a></div>
+  </div>
+  <div class="wrap">
+    <nav class="snav">
+      <div class="grp">我的</div>
+      <a href="#n0">显示与隐私</a><a href="#n2">提醒与免打扰</a><a href="#n7">账号</a>
+      <div class="grp">家庭</div>
+      <a href="#n1">通知推送</a><a href="#n3">密钥箱</a><a href="#n4">配额校准</a><a href="#n5">插件版本</a><a href="#n6">操作记录</a>
+    </nav>
+    <div>
+      <section id="n0"><h2>显示与隐私</h2>
+        <div class="r"><div class="l"><b>主题</b></div><span class="seg"><span class="on">浅色</span><span>深色</span><span>跟随系统</span></span></div>
+        <div class="r"><div class="l"><b>防窥模糊</b><small>遮住名字，方便截图或投屏</small></div><span class="tog"></span></div>
+        <div class="r"><div class="l"><b>匿名占比视图</b><small>名字换成「成员 1、2、3」</small></div><span class="tog"></span></div>
+        <div class="r"><div class="l"><b>复制状态卡</b><small>脱敏的配额摘要，可以直接发到群里</small></div><span class="btn">复制</span></div></section>
+
+      <section id="n2"><h2>提醒与免打扰</h2>
+        <div class="r"><div class="l"><b>桌面提醒</b><small>新投票、排麦到号、群聊消息</small></div><span class="tog on"></span></div>
+        <div class="r"><div class="l"><b>免打扰时段</b><small>23:00 – 08:00</small></div><span class="link">修改</span><span class="tog on"></span></div>
+        <div class="r"><div class="l"><b>专注静音</b><small>接下来 1 小时不提醒</small></div><span class="btn">开始</span></div></section>
+
+      <section id="n7"><h2>账号</h2>
+        <div class="r"><span class="av">陈</span><div class="l"><b>陈屿</b><small>主号 · 管理员</small></div><span class="btn danger">退出登录</span></div></section>
+
+      <section id="n1"><h2>通知推送 <span class="i" title="只推事件类型、剩余比例和重置时间，不带邮箱、昵称或聊天内容">i</span></h2>
+        <div class="r"><span class="sdot" style="background:var(--ok)"></span><div class="l"><b>Telegram Bot</b><small>提额申请 · 池余量阈值 · 配额重置 · 续费提醒</small></div><span class="link">测试</span><span class="link bad">删除</span><span class="tog on"></span></div>
+        <div class="r"><span class="sdot" style="background:var(--ok)"></span><div class="l"><b>Webhook</b><small>核对告警 · 付费额度变动 · 排麦到号</small></div><span class="link">测试</span><span class="link bad">删除</span><span class="tog on"></span></div>
+        <div class="r"><div class="l"></div><span class="btn">+ 添加渠道</span></div></section>
+
+      <section id="n3"><h2>密钥箱 <span class="sdot" style="background:var(--ok);margin:0" title="已解锁"></span></h2>
+        <div class="r"><div class="l"><b>家庭共享口令</b><small>••••••••••••••••</small></div><span class="btn">显示</span></div>
+        <div class="r"><div class="l"><b>自动锁定</b><small>闲置后清除内存里的密钥</small></div><span class="field" style="min-width:0">15 分钟 ▾</span></div>
+        <div class="r"><div class="l"><b>群聊设备密钥</b><small>登记后可加入私有加密群聊</small></div><span class="btn">生成并登记</span></div>
+        <div class="r"><div class="l"><b>轮换密钥</b><small>口令泄露时用，所有成员需重新输入</small></div><span class="btn">轮换</span></div>
+        <div class="r"><div class="l"><b>立即锁定</b></div><span class="btn danger">锁定</span></div>
+        <div class="r"><div class="l"><small>家庭组 ID 00000000-0000-4000-8000-000000000000</small></div></div></section>
+
+      <section id="n4"><h2>配额校准 <span class="i" title="满池参考金额，用来把花费折算成占比。点金额可以手动设定">i</span></h2>
+        <table class="cal"><tr><th></th><th class="num">5 小时</th><th class="num">本周</th></tr>
+        <tr><td><b>Gemini</b></td><td class="v num" title="已校准 · 9 样本">$240 <span class="sdot" style="background:var(--ok);margin:0 0 0 4px"></span></td><td class="v num" title="校准中 · 2 样本">$800 <span class="sdot" style="background:var(--warn);margin:0 0 0 4px"></span></td></tr>
+        <tr><td><b>Claude / GPT</b></td><td class="v num" title="已校准 · 14 样本">$320 <span class="sdot" style="background:var(--ok);margin:0 0 0 4px"></span></td><td class="v num" title="已校准 · 8 样本">$1,650 <span class="sdot" style="background:var(--ok);margin:0 0 0 4px"></span></td></tr></table>
+        <div class="r" style="border-top:1px solid #e3e3e3"><div class="l"><b>模型单价</b><small>5 个模型 · 价目 v3</small></div><span class="link">同步价目</span><span class="btn">全部恢复自动</span></div></section>
+
+      <section id="n5"><h2>插件版本</h2>
+        <div class="r"><div class="l"><b>最低插件版本</b><small>低于这个版本的设备要升级后才能同步</small></div><span class="field" style="min-width:80px">0.7.0</span></div>
+        <div class="r"><div class="l"><b>可信构建白名单</b><small>0 条，不限制</small></div><span class="btn">编辑</span></div></section>
+
+      <section id="n6"><h2>操作记录</h2>
+        <div class="r"><div class="l"><b>调整配额策略</b><small>陈屿 · 12-18 14:05</small></div></div>
+        <div class="r"><div class="l"><b>更新账本 / 公约</b><small>陈屿 · 12-18 12:50</small></div></div>
+        <div class="r"><div class="l"><b>新增推送渠道</b><small>陈屿 · 12-18 08:20</small></div></div>
+        <div class="r"><div class="l"></div><span class="link">全部记录 →</span></div></section>
+    </div></div>
+</div><script>
+document.querySelectorAll(".tog").forEach(x=>x.addEventListener("click",()=>x.classList.toggle("on")));
+document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{if(e.target.parentElement!==g)return;g.querySelectorAll("span").forEach(s=>s.classList.toggle("on",s===e.target))}));
+function show(){const id=(location.hash||"#n0").slice(1);document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll(".snav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}
+addEventListener("hashchange",show);show();
+</script>
+</body></html>

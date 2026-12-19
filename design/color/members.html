@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGY Family · 成员</title><link rel="stylesheet" href="../pages.css?v=3" /><style>.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.seat{display:block;border:1.5px solid #000;padding:18px 20px;text-decoration:none;color:inherit;min-height:150px}
+.seat:hover{background:#f4f4f4}.seat .top{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.nm{font-size:17px}.seat .use{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 6px}.seat .use b{font-size:22px}
+.pbar{position:relative;height:10px;border-radius:5px;background:#e3e3e0}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.seat.empty{border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#555}
+.seat.empty b{font-size:18px;color:#000}.seat .alert{margin-top:14px;padding-top:10px;border-top:1px dashed #000;font-size:12px}.seat .alert.bad{color:var(--bad)}.seat .alert.warn{color:var(--warn)}</style><link rel="stylesheet" href="tokens.css" /></head>
+<body><div class="page">
+  <div class="head">
+    <a class="brand" href="overview.html" title="回到总览">AGY Family</a>
+    <div class="navgroup"><a class="it on" href="members.html">成员 6</a><a class="it" href="chat.html">群聊 1</a></div>
+    <div class="navgroup admin"><a class="it" href="stats.html">统计</a><a class="it" href="ledger.html">账本</a><a class="it" href="settings.html">设置</a></div>
+  </div>
+  <div class="titlebar"><h1>成员</h1><span class="sp"></span><span class="btn">批量设置弹性配额</span><span class="btn solid">生成设备邀请</span></div>
+  <div class="seats" id="seats">
+<a class="seat" href="member.html?m=0">
+      <div class="top"><span class="av">陈</span><div style="flex:1"><b class="nm">陈屿</b><div class="muted"><span class="sdot" style="background:var(--ok)"></span>在线 · v0.8.1</div></div><span class="chip">管理员</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--bad)">86.7%</b></div>
+      <div class="pbar"><i style="width:86.7%;background:var(--bad)"></i></div>
+    </a>
+<a class="seat" href="member.html?m=1">
+      <div class="top"><span class="av">林</span><div style="flex:1"><b class="nm">林栖</b><div class="muted"><span class="sdot" style="background:var(--ok)"></span>在线 · v0.8.1</div></div><span class="chip">成员</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--warn)">80%</b></div>
+      <div class="pbar"><i style="width:80%;background:var(--warn)"></i></div>
+    </a>
+<a class="seat" href="member.html?m=2">
+      <div class="top"><span class="av">沈</span><div style="flex:1"><b class="nm">沈砚</b><div class="muted"><span class="sdot" style="background:var(--ok)"></span>在线 · v0.8.1</div></div><span class="chip">成员</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--warn)">75%</b></div>
+      <div class="pbar"><i style="width:75%;background:var(--warn)"></i></div>
+    </a>
+<a class="seat" href="member.html?m=3">
+      <div class="top"><span class="av">苏</span><div style="flex:1"><b class="nm">苏禾</b><div class="muted"><span class="sdot" style="background:var(--warn)"></span>空闲 · v0.8.1</div></div><span class="chip">成员</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--ok)">60%</b></div>
+      <div class="pbar"><i style="width:60%;background:var(--ok)"></i></div>
+    </a>
+<a class="seat" href="member.html?m=4">
+      <div class="top"><span class="av">顾</span><div style="flex:1"><b class="nm">顾言</b><div class="muted"><span class="sdot" style="background:#bbb"></span>未安装插件</div></div><span class="chip">成员</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--ok)">0%</b></div>
+      <div class="pbar"><i style="width:0%;background:var(--ok)"></i></div>
+          <div class="alert warn"><span class="sdot" style="background:var(--warn)"></span>1 条异常 · 会话记录被清除</div>
+    </a>
+<a class="seat" href="member.html?m=5">
+      <div class="top"><span class="av">周</span><div style="flex:1"><b class="nm">周明</b><div class="muted"><span class="sdot" style="background:#bbb"></span>无需装机</div></div><span class="chip">受限</span></div>
+      <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--ok)">0%</b></div>
+      <div class="pbar"><i style="width:0%;background:var(--ok)"></i></div>
+          <div class="alert bad"><span class="sdot" style="background:var(--bad)"></span>1 条异常 · 无权限使用（已拦截）</div>
+    </a>
+  </div>
+</div>
+<script>
+// Preview of an empty seat: members.html?empty=1
+if (new URLSearchParams(location.search).get("empty") === "1") {
+  const last = document.querySelector("#seats .seat:last-child");
+  last.outerHTML = '<a class="seat empty" href="#"><b>+ 待添加</b><div style="margin-top:6px">邀请一位家人加入</div></a>';
+}
+</script>
+</body></html>
