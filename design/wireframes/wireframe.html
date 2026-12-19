@@ -128,7 +128,8 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .head > .navgroup:not(.admin) { margin-left: auto; }
   .head > .navgroup { border: 0; gap: 4px; }
-  .head > .navgroup + .navgroup { margin-left: 28px; }
+  .head > .navgroup + .navgroup { margin-left: -14px; }
+.head > .navgroup + .navgroup::before { content: ""; width: 1.5px; height: 18px; background: #000; margin-right: 6px; }
   .head .navgroup a.it { border-left: 0; font-size: 17px; padding: 6px 12px; }
   .tool .big { font-size: 26px; }
 </style>
