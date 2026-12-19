@@ -1,0 +1,95 @@
+/* AGY Family 配色：只用 Antigravity 图标里的颜色
+   图标弧线从左到右：蓝 → 绿 → 黄 → 橙 → 红 → 紫 → 蓝
+   每种颜色只管一件事：
+   蓝   = 品牌与操作（按钮、选中、链接、图表）
+   绿 / 橙 / 红 = 状态（充裕 / 注意 / 紧张），黄太浅，只做背景
+   紫   = 只给「未知」用量，和红色的「紧张」区分开
+   整条彩虹只出现在一个地方：AGY Family 字标 */
+:root {
+  --blue: #3a8dde;
+  --blue-2: #4a6fe0;
+  --green: #2fae63;
+  --yellow: #e8d83a;
+  --orange: #e8862a;
+  --red: #d94030;
+  --violet: #c23fa0;
+
+  --ok: var(--green);
+  --warn: var(--orange);
+  --bad: var(--red);
+  --unk: var(--violet);
+
+  --ink: #1c2230;
+  --ink-2: #5b6272;
+  --ink-3: #9aa0ad;
+  --line: #e6e8ee;
+  --soft: #f4f6f9;
+  --bg: #fbfbfd;
+  --rainbow: linear-gradient(90deg, #3a8dde 0%, #3dbe6e 22%, #e8d83a 40%, #e8862a 55%, #d94030 70%, #c23fa0 85%, #4a6fe0 100%);
+}
+
+body { background: var(--bg); color: var(--ink); }
+.muted, .hint, .legend, .wholine, th { color: var(--ink-2); }
+.wholine b { color: var(--ink); }
+a { color: inherit; }
+
+/* 字标：唯一用整条彩虹的地方 */
+.brand { background: none !important; background-image: var(--rainbow) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: .14em !important; line-height: 1 !important; }
+
+/* 导航 */
+.head .navgroup a.it { color: var(--ink-2); border-radius: 8px; }
+.head .navgroup a.it:hover { background: var(--soft); color: var(--ink); }
+.head .navgroup a.it.on, .head .navgroup span.on { color: var(--ink); text-decoration-color: var(--blue); text-decoration-thickness: 2px; }
+.head > .navgroup + .navgroup::before { background: var(--line); }
+
+/* 卡片 */
+.mdl { border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(28, 34, 48, .04); overflow: hidden; }
+.mdl[open] { box-shadow: 0 4px 16px rgba(28, 34, 48, .06); }
+.mdl summary:hover { background: var(--soft); }
+.mdl summary::before { color: var(--ink-3); }
+
+/* 标签、按钮 */
+.chip { border: 0; border-radius: 999px; background: var(--soft); color: var(--ink-2); padding: 1px 9px; }
+.btn { border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 4px 12px; }
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn.solid { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.solid:hover { background: var(--blue-2); color: #fff; }
+.seg { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { color: var(--ink-2); }
+.seg button.on { background: var(--blue); color: #fff; }
+.refresh { border: 1px solid var(--line); color: var(--ink-2); }
+.refresh:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* 在线圆点 */
+.dots i { border: 0; background: var(--line); }
+.dots i.on { background: var(--ok); }
+
+/* 配额条 */
+.ob-bar { background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+.ob-bar i { background: color-mix(in srgb, var(--c) 88%, #fff); }
+.ob-bar s { background: var(--ink); }
+.ob-bar:hover::after, .bar[data-tip]:hover::after { background: var(--ink); color: #fff; border: 0; border-radius: 6px; }
+
+/* 普通进度条 */
+.bar { border: 0; height: 8px; border-radius: 4px; background: var(--soft); }
+.bar i { background: var(--blue); border-radius: 4px; }
+.bar s { background: var(--ink); top: -3px; bottom: -3px; }
+.bar u { background: repeating-linear-gradient(135deg, var(--unk) 0 2px, #fff 2px 5px); border-radius: 4px; }
+
+/* 表格 */
+td { border-top: 1px solid var(--line); }
+
+/* 右栏工具区 */
+.tool { background: #fff; border: 1px solid var(--line) !important; border-radius: 14px; padding: 16px 18px !important; }
+.tool h2 { font-size: 14px; }
+.tool > div[style*="border-top:1px solid #000"] { border-top-color: var(--line) !important; }
+
+/* 下排两块也做成卡片 */
+.stack > .row:last-child > .box { background: #fff; border: 1px solid var(--line) !important; border-radius: 14px; padding: 16px 18px !important; }
+
+/* 趋势图 */
+.stack svg path { stroke: var(--blue); }
+.stack svg line[stroke-dasharray="6 4"] { stroke: var(--ink-3); }
+.stack svg text { fill: var(--ink-3); }
+.stack svg line[stroke="#000"] { stroke: var(--line); }
+.stack svg g[stroke="#000"] { stroke: var(--line); }
