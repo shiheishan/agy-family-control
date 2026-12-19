@@ -42,6 +42,7 @@ h2{font-size:15px;margin:0}
 .mdl .body{padding:6px 16px 16px}
 .ob{margin-bottom:24px}
 .ob-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;font-size:14px;flex-wrap:wrap}.ob-head .per{color:#555;min-width:44px}
+.bell{border:0;background:none;cursor:pointer;font-size:13px;opacity:.35;padding:0 2px}.bell:hover,.bell.on{opacity:1}
 .ob-pct{font-size:30px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
 .ob-bar{position:relative;height:14px;border-radius:7px;background:#dcddd8;cursor:default}
 .ob-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--c) 70%,#fff)}
@@ -123,15 +124,15 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
           <summary><b>Gemini</b><span class="sum"><span>5 小时 <b style="color:var(--ok)">86%</b></span><span>本周 <b style="color:var(--ok)">74%</b></span></span></summary>
           <div class="body">
             <div class="ob" style="--c:var(--ok)">
-              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">86%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置 · 16:04</span></div>
+              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">86%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置 · 16:04</span><button type="button" class="bell" title="重置时提醒我" aria-label="重置时提醒我">🔔</button></div>
               <div class="ob-bar" data-tip="还剩 86% 额度，这个 5 小时窗口还剩 95% 的时间（4时44分后重置）"><i style="width:86%"></i><s style="left:95%"></s></div>
             </div>
             <div class="ob" style="--c:var(--ok)">
-              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">74%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置</span></div>
-              <div class="ob-bar" data-tip="还剩 74% 额度，本周还剩 51% 的时间（3天13时后重置）"><i style="width:74%"></i><s style="left:51%"></s></div>
+              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">74%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置</span><button type="button" class="bell" title="重置时提醒我" aria-label="重置时提醒我">🔔</button></div>
+              <div class="ob-bar" data-tip="还剩 74% 额度，本周还剩 51% 的时间（3天13时后重置）· 每天可用 20.7%"><i style="width:74%"></i><s style="left:51%"></s></div>
             </div>
             <div class="wholine">5 小时里谁用的：林晨 8 · 陈漫 6</div>
-            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 11%，上限 35%"><i style="width:31.4%;background:var(--ok)"></i></div><b>11% / 35%</b></div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 11%，上限 35%"><i style="width:31.4%;background:var(--ok)"></i></div><b>11% / 35%</b><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
           </div>
         </details>
 
@@ -139,15 +140,15 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
           <summary><b>Claude / GPT</b><span class="sum"><span>5 小时 <b style="color:var(--warn)">42%</b> · <b>81 分钟后用完</b></span><span>本周 <b style="color:var(--warn)">31%</b></span></span></summary>
           <div class="body">
             <div class="ob" style="--c:var(--warn)">
-              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">42%</b><span class="muted">剩余</span><span class="sp"></span><b>81 分钟后用完，之后等 1.7 小时</b></div>
-              <div class="ob-bar" data-tip="还剩 42% 额度，这个 5 小时窗口还剩 61% 的时间（3时02分后重置）"><i style="width:42%"></i><s style="left:61%"></s></div>
+              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">42%</b><span class="muted">剩余</span><span class="sp"></span><b>81 分钟后用完，之后等 1.7 小时</b><button type="button" class="bell" title="重置时提醒我" aria-label="重置时提醒我">🔔</button></div>
+              <div class="ob-bar" data-tip="还剩 42% 额度，这个 5 小时窗口还剩 61% 的时间（3时02分后重置）· 每分钟用掉 0.52%"><i style="width:42%"></i><s style="left:61%"></s></div>
             </div>
             <div class="ob" style="--c:var(--warn)">
-              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">31%</b><span class="muted">剩余</span><span class="sp"></span><b>约 1 天后用完，之后等 4 天</b></div>
-              <div class="ob-bar" data-tip="还剩 31% 额度，本周还剩 76% 的时间（5天7时后重置）"><i style="width:31%"></i><s style="left:76%"></s></div>
+              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">31%</b><span class="muted">剩余</span><span class="sp"></span><b>约 1 天后用完，之后等 4 天</b><button type="button" class="bell" title="重置时提醒我" aria-label="重置时提醒我">🔔</button></div>
+              <div class="ob-bar" data-tip="还剩 31% 额度，本周还剩 76% 的时间（5天7时后重置）· 每天只能用 5.8%"><i style="width:31%"></i><s style="left:76%"></s></div>
             </div>
             <div class="wholine">5 小时里谁用的：林晨 22 · <b style="color:var(--bad)">未知 20</b> · 陈漫 16</div>
-            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 22%，上限 25%（池子低于 60% 时收紧回保底）"><i style="width:88%;background:var(--bad)"></i></div><b style="color:var(--bad)">22% / 25%</b></div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 22%，上限 25%（池子低于 60% 时收紧回保底）"><i style="width:88%;background:var(--bad)"></i></div><b style="color:var(--bad)">22% / 25%</b><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
           </div>
         </details>
 
@@ -156,11 +157,15 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
 
       <div>
         <div class="tool">
-          <div class="row"><h2>正在跑重任务</h2><span class="sp"></span><span class="btn solid">+ 排麦预约</span></div>
+          <div class="row"><h2>正在跑重任务</h2><span class="sp"></span><details class="pop"><summary class="btn solid">+ 排麦预约</summary><div class="box down" style="width:250px">
+            <div class="muted sm">哪个池子</div><div class="field">Claude / GPT · 5 小时 ▾</div>
+            <div class="muted sm">要多久</div><div class="sg" style="margin:4px 0 10px"><span>15 分钟</span><span class="on">30 分钟</span><span>60 分钟</span></div>
+            <div class="row"><span class="sp"></span><span class="btn solid">登记</span></div></div></details></div>
           <div class="big">02:10</div>
-          <div class="pbar"><i style="width:72%;background:#000"></i></div>
+          <div class="pbar" data-tip="180 秒租约，到期自动释放"><i style="width:72%;background:#000"></i></div>
           <div class="muted sm" style="margin-top:6px">陈漫 · Claude / GPT · /swarm · ~0.65%/分</div>
           <div class="row sm" style="margin-top:6px"><span class="link">到期提醒我</span><span class="link">礼貌接力</span></div>
+          <div class="muted sm" style="margin-top:8px;padding-top:6px;border-top:1px solid #eee">排麦：暂时没人排队</div>
         </div>
         <div class="tool">
           <div class="row"><h2>付费积分</h2><span class="sp"></span><span class="muted sm">Google AI Ultra</span></div>
@@ -172,9 +177,10 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
           <div class="kv"><span class="muted">上下文</span><b>48.2k tokens</b></div>
           <div class="kv"><span class="muted">缓存命中</span><b>78%</b></div>
           <div class="kv"><span class="muted">缓存省下</span><b>¥3.05</b></div>
+          <div class="kv"><span class="muted">限流提醒</span><b>0 次</b></div>
           <details class="more" style="margin-top:6px"><summary>▸ Swarm 任务成本</summary>
-            <div class="kv"><span class="mono">root-swarm · 18 步</span><b>¥13.41</b></div>
-            <div class="kv"><span class="mono">root-goal · 9 步</span><b>¥4.50</b></div></details>
+            <div class="kv" title="142.0k Token · 思考 36.0k · 压缩 12.0k"><span class="mono">root-swarm · 18 步</span><b>¥13.41</b></div>
+            <div class="kv" title="64.5k Token · 思考 11.0k · 压缩 0"><span class="mono">root-goal · 9 步</span><b>¥4.50</b></div></details>
         </div>
       </div>
     </div>
@@ -183,19 +189,19 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
   <!-- 成员 -->
   <section class="tab in" id="family">
     <div class="row" style="margin-bottom:14px"><span class="muted sm">Claude / GPT · 5 小时</span><span class="sp"></span>
-      <span class="seg"><button>Gemini</button><button class="on">Claude / GPT</button></span></div>
+      <span class="seg"><button>Gemini</button><button class="on">Claude / GPT</button></span><span class="muted sm">已同步 02:11</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
     <div class="seats">
-      <div class="seat"><div class="top"><span class="av">林</span><div style="flex:1"><b style="font-size:16px">林晨</b><div class="muted sm"><span class="sdot" style="background:var(--ok)" title="在线"></span> v0.8.1 · 今日 24 步</div></div><span class="chip">管理员</span></div>
+      <div class="seat"><div class="top"><span class="av">林</span><div style="flex:1"><b style="font-size:16px">林晨</b><div class="muted sm mono">ale***@example.com</div><div class="muted sm"><span class="sdot" style="background:var(--ok)" title="在线 · 插件校验正常"></span> v0.8.1 · 今日 24 步 · 11:18</div></div><span class="chip">管理员</span></div>
         <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">22%</b></div><div class="pbar" data-tip="林晨 已用 22% · 上限 25%"><i style="width:88%;background:var(--bad)"></i></div></div>
-      <div class="seat"><div class="top"><span class="av">陈</span><div style="flex:1"><b style="font-size:16px">陈漫</b><div class="muted sm"><span class="sdot" style="background:var(--warn)" title="空闲"></span> v0.8.1 · 今日 15 步</div></div><span class="chip">成员</span></div>
+      <div class="seat"><div class="top"><span class="av">陈</span><div style="flex:1"><b style="font-size:16px">陈漫</b><div class="muted sm mono">may***@example.org</div><div class="muted sm"><span class="sdot" style="background:var(--warn)" title="后台待机 · 插件校验正常"></span> v0.8.1 · 今日 15 步 · 11:05</div></div><span class="chip">成员</span></div>
         <div class="use"><span class="muted">已用</span><b style="color:var(--warn)">16%</b></div><div class="pbar" data-tip="陈漫 已用 16% · 上限 25%"><i style="width:64%;background:var(--warn)"></i></div>
         <div class="muted sm" style="margin-top:10px">没有 YouTube、Play 家庭库</div></div>
-      <div class="seat"><div class="top"><span class="av">周</span><div style="flex:1"><b style="font-size:16px">周远</b><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
+      <div class="seat"><div class="top"><span class="av">周</span><div style="flex:1"><b style="font-size:16px">周远</b><div class="muted sm mono">lia***@example.com</div><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
         <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
-        <div class="alert" style="color:var(--warn)"><span class="sdot" style="background:var(--warn)"></span> 有 Antigravity 权限，但没装插件</div></div>
-      <div class="seat"><div class="top"><span class="av">苏</span><div style="flex:1"><b style="font-size:16px">苏禾</b><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
+        <div class="muted sm" style="margin-top:10px">没有 Google One、Play 家庭库</div><div class="alert" style="color:var(--warn)"><span class="sdot" style="background:var(--warn)"></span> 有 Antigravity 权限，但没装插件</div></div>
+      <div class="seat"><div class="top"><span class="av">苏</span><div style="flex:1"><b style="font-size:16px">苏禾</b><div class="muted sm mono">sam***@example.org</div><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
         <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
-        <div class="alert" style="color:var(--bad)"><span class="sdot" style="background:var(--bad)"></span> 1 条异常 · 无权限使用（已拦截）</div></div>
+        <div class="muted sm" style="margin-top:10px">没有 Antigravity、Gemini Pro</div><div class="alert" style="color:var(--bad)"><span class="sdot" style="background:var(--bad)"></span> 1 条异常 · 无权限使用（已拦截）· 10:57</div></div>
       <div class="seat unk"><div class="top"><span class="av">?</span><div style="flex:1"><b style="font-size:16px;color:var(--bad)">未知</b><div class="muted sm">查不到是谁用的</div></div></div>
         <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">20%</b></div><div class="pbar" data-tip="官方已用 58%，成员报上来 38%，差 20%"><i style="width:80%;background:repeating-linear-gradient(135deg,var(--bad) 0 2px,#fff 2px 5px)"></i></div>
         <div class="muted sm" style="margin-top:10px">多半来自没装插件的周远</div></div>
@@ -205,7 +211,7 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
   <!-- 账号 -->
   <section class="tab in" id="switch">
     <div class="row" style="margin-bottom:14px"><span class="muted sm">本机登录过的号 <span class="i" title="只存配额快照，不读密码和登录凭据。个人号的数据不会上传。">i</span></span><span class="sp"></span>
-      <span class="seg"><button class="on">5 小时</button><button>本周</button></span></div>
+      <span class="seg"><button class="on">5 小时</button><button>本周</button></span><span class="muted sm">已同步 02:11</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
     <div class="seats">
       <div class="seat acct cur"><div class="top"><span class="av">主</span><div style="flex:1"><b style="font-size:16px">主开发号</b><div class="muted sm mono">ale***@example.com</div></div><span class="chip">AI Ultra</span></div>
         <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>86%</b></div><div class="pbar" data-tip="16:04 重置"><i style="width:86%"></i></div></div>
@@ -214,17 +220,17 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
       <div class="seat acct"><div class="top"><span class="av">协</span><div style="flex:1"><b style="font-size:16px">协作备用号</b><div class="muted sm mono">may***@example.org</div></div><span class="chip">AI Pro</span></div>
         <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>≈100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
         <div class="q" style="--c:var(--ok)"><div class="row"><span>Claude / GPT</span><span class="sp"></span><b>≈100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
-        <div class="row sm" style="margin-top:14px"><span class="muted" title="05:19 同步">家庭共享</span><span class="sp"></span><span class="link" style="white-space:nowrap">移出</span><span class="btn">切到这个号</span></div></div>
+        <div class="row sm" style="margin-top:14px"><span class="muted" title="05:19 同步">家庭共享</span><span class="sp"></span><details class="pop"><summary class="link" style="white-space:nowrap">⋯</summary><div class="box down" style="width:150px;right:0"><div class="opt">设为切换目标</div><div class="opt" style="color:var(--bad)">移出记录</div></div></details><span class="btn">切到这个号</span></div></div>
       <div class="seat acct"><div class="top"><span class="av">私</span><div style="flex:1"><b style="font-size:16px">私人学习号</b><div class="muted sm mono">per***@example.com</div></div><span class="chip">个人</span></div>
         <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
         <div class="q" style="--c:var(--ok)"><div class="row"><span>Claude / GPT</span><span class="sp"></span><b>90%</b></div><div class="pbar" data-tip="14:22 重置"><i style="width:90%"></i></div></div>
-        <div class="row sm" style="margin-top:14px"><span class="muted">个人号 · 不上传</span><span class="sp"></span><span class="link" style="white-space:nowrap">移出</span><span class="btn">切到这个号</span></div></div>
+        <div class="row sm" style="margin-top:14px"><span class="muted">个人号 · 不上传</span><span class="sp"></span><details class="pop"><summary class="link" style="white-space:nowrap">⋯</summary><div class="box down" style="width:150px;right:0"><div class="opt">设为切换目标</div><div class="opt" style="color:var(--bad)">移出记录</div></div></details><span class="btn">切到这个号</span></div></div>
     </div>
   </section>
 
   <!-- 群聊 -->
   <section class="tab in" id="chat">
-    <div class="row" style="margin-bottom:12px"><span class="sp"></span>
+    <div class="row" style="margin-bottom:12px"><span class="muted sm">已同步 02:11</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button><span class="sp"></span>
       <details class="pop"><summary class="btn solid">+ 发起提额申请</summary><div class="box down">
         <div class="muted sm">哪个池子</div><div class="field">Claude / GPT · 5 小时 ▾</div>
         <div class="muted sm">加多少</div><div class="sg" style="margin:4px 0 10px"><span>+10%</span><span class="on">+20%</span><span>+35%</span><span>+50%</span></div>
@@ -232,12 +238,12 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
         <div class="row"><span class="sp"></span><span class="btn solid">提交</span></div></div></details>
     </div>
     <div class="chat">
-      <div class="rooms"><div class="room on">家庭主协同群<small>3 人 · 1 项投票</small></div><div class="room">发版冲刺小组<small>2 人</small></div><div class="room muted" style="font-weight:400">+ 新建群聊</div></div>
+      <div class="rooms"><div class="room on">家庭主协同群<small title="林晨、陈漫、周远">3 人 · 1 项投票</small></div><div class="room">发版冲刺小组<small>2 人</small></div><div class="room muted" style="font-weight:400">+ 新建群聊</div></div>
       <div class="convo">
         <div class="vote">
           <div class="row" style="flex-wrap:wrap"><b>陈漫申请 Claude / GPT 5 小时 +20%</b><span class="sp"></span><span class="muted sm">1时59分后截止</span></div>
           <div class="muted" style="margin:2px 0 8px">“发版前跑完集成回归，预计 40 分钟收尾。”</div>
-          <div class="row" style="flex-wrap:wrap"><div class="pips"><i class="y"></i><i class="need"></i><i></i><i></i><i></i></div><span class="sm">同意 <b>1</b> / 需 3 票</span><span class="sp"></span>
+          <div class="row" style="flex-wrap:wrap"><div class="pips"><i class="y"></i><i class="need"></i><i></i><i></i><i></i></div><span class="sm" title="5 人有投票权，24 小时内过半通过">同意 <b>1</b> · 反对 0 / 需 3 票</span><span class="muted sm">池子还剩 42%</span><span class="sp"></span>
             <span class="link">网页打开 ↗</span><span class="btn danger">拒绝</span><span class="btn solid">同意</span></div>
         </div>
         <div class="msgs">
@@ -271,13 +277,13 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
         </div>
       </div>
       <div>
-        <div class="sec"><h2>护栏 <span class="sdot" style="background:var(--ok)" title="插件文件完整，护栏正常"></span></h2>
+        <div class="sec"><h2>护栏 <span class="sdot" style="background:var(--ok)" title="插件文件完整，护栏正常 · 构建指纹 e3b0c44298fc…"></span></h2>
           <div class="r"><div class="l"><b>防误扣付费积分</b><small>免费额度只剩 1% 时锁住，不让扣积分</small></div><span class="tog on"></span></div>
           <div class="r"><div class="l"><b>左下角切号器</b></div><span class="tog on"></span></div>
           <div class="r"><div class="l"><b>本机上下文与速率统计</b></div><span class="tog on"></span></div>
           <div class="r"><div class="l"><b>和 agy-powertools 共存</b><small>隐藏重复的胶囊</small></div><span class="tog on"></span></div>
         </div>
-        <div class="sec" style="margin-top:28px"><h2>同步 <span class="i" title="不上传对话、代码和邮箱，只同步加密后的计数。家庭组 4f8c2a10…9e3b · 设备 7d91b204…c41a">i</span></h2>
+        <div class="sec" style="margin-top:28px"><h2>同步 <span class="i" title="不上传对话、代码和邮箱，只同步加密后的计数。家庭组 4f8c2a10…9e3b · 匿名 ID 8c31f0a92d…41be7c · 设备 7d91b204…c41a · 严格端到端加密">i</span></h2>
           <div class="r"><div class="l"><b>云端加密同步</b><small class="mono">agy-api.example.com</small></div><span class="sdot" style="background:var(--ok)" title="正常"></span></div>
           <div class="r"><div class="l"><b>加入其他家庭</b></div><span class="btn">加入</span></div>
           <div class="r"><div class="l"><b>版本 v0.8.3</b><small>LS v2.42.0</small></div><span class="link">检查更新</span><span class="link">诊断工具</span></div>
@@ -294,7 +300,8 @@ document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{if(e
 document.querySelectorAll(".sg").forEach(g=>g.addEventListener("click",e=>{if(e.target.parentElement!==g)return;g.querySelectorAll("span").forEach(s=>s.classList.toggle("on",s===e.target))}));
 document.querySelectorAll(".tog").forEach(t=>t.addEventListener("click",()=>t.classList.toggle("on")));
 document.querySelectorAll(".rooms .room").forEach(r=>r.addEventListener("click",()=>{if(r.textContent.startsWith("+"))return;document.querySelectorAll(".rooms .room").forEach(x=>x.classList.toggle("on",x===r))}));
-document.querySelector(".refresh").addEventListener("click",e=>{const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")});
+document.querySelectorAll(".refresh").forEach(r=>r.addEventListener("click",e=>{const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")}));
+document.querySelectorAll(".bell").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();b.classList.toggle("on")}));
 document.querySelectorAll(".sizer button").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".panel").style.maxWidth=b.dataset.w?b.dataset.w+"px":"";document.querySelectorAll(".sizer button").forEach(x=>x.classList.toggle("on",x===b))}));
 </script>
 </body></html>
