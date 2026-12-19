@@ -1,222 +1,300 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AGY Family · 插件侧栏线稿</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:13px/1.5 "PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif}
-.stage{padding:20px 24px 60px}.sizer{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.sizer .btn{cursor:pointer}
-.panel{margin:0 auto;width:100%;max-width:1180px;border:1.5px solid #000;container-type:inline-size}
-.g2,.g3,.g5,.kv2{display:grid;gap:12px}.g2>*,.g3>*,.g5>*{margin-bottom:0}.g2{margin-bottom:12px}
-.cell{border:1px solid #000;padding:8px 10px}.cell .sm{display:block}
-.hero{display:grid;gap:12px;margin-bottom:12px}.hero .ring{order:-1}.kv.cell{padding:8px 10px;border-top:1px solid #000}.hero .ring{margin:0}.hero table{align-self:center}
-.hd{display:flex;flex-direction:column;gap:8px}.hd .acts{margin:0}
-@container (min-width:720px){
- .hd{flex-direction:row;align-items:center;justify-content:space-between}
- .panel .tabs a{flex:none;padding:9px 18px}
- .hero .ring{order:2}
- .hero{grid-template-columns:1.4fr 1fr;border:1.5px solid #000;padding:14px 24px;background:repeating-linear-gradient(135deg,#fff 0 9px,#f1f1f1 9px 10px)}
- .hero .ring{border:0;background:none;height:auto}.hero table{background:#fff}
- .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
- .kv2{grid-template-columns:1fr 1fr;column-gap:24px}}
-.hd{padding:12px 14px;border-bottom:1.5px solid #000}
-.hd .t{display:flex;align-items:center;gap:8px}.logo{width:34px;height:34px;border:1.5px solid #000;border-radius:50%;flex:none}
-.hd h1{font-size:17px;margin:0}.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
-.btn{display:inline-block;border:1.5px solid #000;padding:2px 9px;font-size:12px;white-space:nowrap;background:#fff}.btn.solid{background:#000;color:#fff}
-.chip{display:inline-block;border:1px solid #000;padding:0 6px;font-size:11px;white-space:nowrap}.chip.dash{border-style:dashed}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp{flex:1}
-.muted{color:#666}.sm{font-size:11px}
-.tabs{display:flex;border-bottom:1.5px solid #000}.tabs a{flex:1;color:#000;text-align:center;padding:9px 0;text-decoration:none;font-size:13px;cursor:pointer}
-.tabs a.on{font-weight:700;box-shadow:inset 0 -3px 0 #000}.badge{display:inline-block;border:1px solid #000;border-radius:8px;font-size:10px;padding:0 5px;margin-left:3px}
-.tab{display:none;padding:12px}.tab.on{display:block}
-.banner{height:74px;border:1.5px solid #000;display:flex;align-items:center;padding:0 16px;font-size:24px;font-weight:700;margin-bottom:12px;background:repeating-linear-gradient(135deg,#fff 0 9px,#eee 9px 10px)}
-.box{border:1.5px solid #000;padding:12px;margin-bottom:12px}.box.dash{border-style:dashed}
-.box h2{font-size:14px;margin:0}.hint{color:#666;font-size:12px;margin:2px 0 8px}
-.ring{height:250px;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:repeating-linear-gradient(135deg,#fff 0 9px,#f1f1f1 9px 10px)}
-.ring .c{width:190px;height:190px;border-radius:50%;border:10px solid #000;border-right-color:#ddd;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring b{font-size:46px;line-height:1}
-table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-top:1px solid #000;text-align:left;font-weight:400;vertical-align:middle}th{border:0;font-size:11px;color:#666}
-.bar{position:relative;height:6px;border:1px solid #000}.bar i{position:absolute;left:0;top:0;bottom:0;background:#000}
-.seg{display:flex;gap:2px;margin:6px 0}.seg i{flex:1;height:9px;border:1px solid #000}.seg i.f{background:#000}
-.big{font-size:22px;font-weight:700}
-.kv{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #ddd}.kv:first-of-type{border-top:0}
-.sub{border-top:1px dashed #000;margin-top:10px;padding-top:8px}
-.mem{border:1px solid #000;padding:10px;margin-bottom:10px}.g2>.mem{margin-bottom:0}.av{width:34px;height:34px;border:1.5px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.tog{display:inline-block;width:32px;height:17px;border:1.5px solid #000;border-radius:9px;position:relative;flex:none;background:#000}.tog::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
-.field{border:1.5px solid #000;padding:5px 8px;margin:4px 0 8px}
-.msg{margin:8px 0}.bub{display:inline-block;border:1.5px solid #000;padding:5px 9px;max-width:85%}.me{text-align:right}.me .bub{background:#000;color:#fff;text-align:left}
+<title>AGY Family · 插件</title><style>
+:root{--ok:#1f9d55;--warn:#d48a00;--bad:#d23b2e}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#000;font:13px/1.5 "PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:inherit}
+.stage{padding:18px 24px 60px}.sizer{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:14px}
+.sizer span.l{color:#777;font-size:12px}.sizer button{font:inherit;font-size:12px;border:1.5px solid #000;background:#fff;padding:2px 10px;cursor:pointer}.sizer button.on{background:#000;color:#fff}
+.panel{margin:0 auto;width:100%;max-width:1180px;background:#fff;border:1px solid #ccc;container-type:inline-size;min-height:600px}
+.in{padding:18px 20px 28px}
+.muted{color:#666}.sm{font-size:12px}.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.btn{display:inline-block;border:1.5px solid #000;padding:3px 10px;font-size:12px;background:#fff;white-space:nowrap;cursor:pointer}.btn.solid{background:#000;color:#fff}.btn.danger{border-color:var(--bad);color:var(--bad)}
+.chip{display:inline-block;border:1px solid #000;padding:0 7px;font-size:11px;white-space:nowrap}
+.link{font-size:12px;color:#666;text-decoration:underline;cursor:pointer}
+.sdot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;flex:none}
+h2{font-size:15px;margin:0}
+.i{display:inline-flex;width:15px;height:15px;border:1px solid #999;border-radius:50%;font-size:10px;color:#777;align-items:center;justify-content:center;cursor:help;font-weight:400;vertical-align:1px}
+
+/* header: same as web — big wordmark, borderless nav */
+.hd{display:flex;flex-direction:column;gap:6px;padding:16px 20px 0}
+.brand{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1;text-decoration:none}
+.nav{display:flex;align-items:center;gap:2px;margin-left:-10px;overflow-x:auto}
+.nav a{padding:6px 10px;font-size:15px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.nav a.on{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.nav .bar{width:1.5px;height:16px;background:#000;margin:0 4px}
+@container (min-width:620px){.hd{flex-direction:row;align-items:flex-end;justify-content:space-between}.nav{margin:0}}
+
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;gap:26px}
+@container (min-width:820px){.grid.side{grid-template-columns:1fr 280px}.grid.two{grid-template-columns:1fr 1fr;column-gap:40px}}
+
+/* quota: same accordion + Orb bars as web overview */
+.status{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.status b.g{font-size:17px}
+.dots{display:inline-flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #000}.dots i.on{background:#000}
+.refresh{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1.5px solid #000;border-radius:50%;background:#fff;cursor:pointer}
+.refresh:hover{background:#000;color:#fff}.refresh.spin svg{animation:spin .8s linear}@keyframes spin{to{transform:rotate(360deg)}}
+.mdl{border:1.5px solid #000;margin-top:10px}
+.mdl summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 14px;font-size:15px;flex-wrap:wrap}
+.mdl summary::-webkit-details-marker{display:none}.mdl summary::before{content:"▸";width:12px}.mdl[open] summary::before{content:"▾"}
+.mdl summary .sum{display:flex;gap:18px;margin-left:auto;font-size:13px}.mdl[open] summary .sum{display:none}
+.mdl .body{padding:6px 16px 16px}
+.ob{margin-bottom:24px}
+.ob-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;font-size:14px;flex-wrap:wrap}.ob-head .per{color:#555;min-width:44px}
+.ob-pct{font-size:30px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.ob-bar{position:relative;height:14px;border-radius:7px;background:#dcddd8;cursor:default}
+.ob-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--c) 70%,#fff)}
+.ob-bar s{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:#222;border-radius:1px}
+[data-tip]{position:relative}[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;background:#fff;color:#000;border:1px solid #bbb;box-shadow:0 2px 6px #0002;font-size:12px;padding:4px 10px;z-index:5}
+.wholine{font-size:12px;color:#555;margin-top:2px}.wholine b{color:#000}
+.mine{display:flex;align-items:center;gap:10px;font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e3e3e3}
+.mine .pbar{flex:1}
+.pbar{position:relative;height:8px;border-radius:4px;background:#e3e3e0}.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pbar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:#000}
+.legend{font-size:11px;color:#555;margin-top:12px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.tool{padding-bottom:16px;border-bottom:1px solid #e3e3e3;margin-bottom:16px}.tool:last-child{border:0}
+.tool .big{font-size:26px;font-weight:700;line-height:1.1;margin:8px 0 6px}
+.kv{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}.kv b{font-variant-numeric:tabular-nums}
+details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}details.more summary::-webkit-details-marker{display:none}
+
+/* members: same seat cards as web */
+.seats{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.seat{border:1.5px solid #000;padding:16px 18px}
+.seat .top{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.seat .use{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px}.seat .use b{font-size:22px}
+.seat .alert{margin-top:12px;padding-top:8px;border-top:1px dashed #000;font-size:12px}
+.seat.unk{border-color:var(--bad);border-style:dashed}
+.seat.unk .av{border-color:var(--bad);color:var(--bad);background:repeating-linear-gradient(135deg,#fff 0 3px,#f6dcd9 3px 6px)}
+
+/* accounts */
+.acct .q{margin-top:12px}.acct .q .row{font-size:12px}.acct .q b{font-size:16px;color:var(--c)}
+.acct .q .pbar i{background:color-mix(in srgb,var(--c) 70%,#fff)}
+.acct.cur{border-width:2.5px}
+.seg{display:inline-flex;border:1.5px solid #000}.seg button{border:0;background:#fff;font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}.seg button.on{background:#000;color:#fff}
+
+/* chat: same as web chat */
+.chat{display:grid;grid-template-columns:1fr;border:1px solid #ddd;min-height:560px}
+.rooms{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #ddd;overflow-x:auto}
+.rooms .room{padding:4px 10px;border:1px solid #ddd;white-space:nowrap;cursor:pointer}.rooms .room.on{border-color:#000;font-weight:700}
+@container (min-width:820px){.chat{grid-template-columns:200px 1fr}.rooms{flex-direction:column;gap:0;padding:0;border-bottom:0;border-right:1px solid #ddd}.rooms .room{border:0;border-bottom:1px solid #eee;padding:12px 14px;border-left:4px solid transparent}.rooms .room.on{border-left-color:#000}}
+.room small{display:block;color:#777;font-weight:400}
+.convo{display:flex;flex-direction:column;min-width:0}
+.vote{border-bottom:1px solid #ddd;padding:12px 16px;background:#f6f6f6}
+.pips{display:flex;gap:4px}.pips i{width:36px;height:8px;border:1px solid #000}.pips i.y{background:#000}.pips i.need{border-right:3px solid var(--warn)}
+.msgs{flex:1;padding:14px 16px}
+.date{text-align:center;color:#888;font-size:11px;margin-bottom:8px}
+.msg{margin:10px 0;max-width:80%}.msg.me{margin-left:auto;text-align:right}.bubble{display:inline-block;background:#f1f1f1;padding:7px 12px;text-align:left}.msg.me .bubble{background:#000;color:#fff}
+.input{border-top:1px solid #ddd;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.input .f{flex:1;color:#888}
+.pop{position:relative}.pop summary{list-style:none}.pop summary::-webkit-details-marker{display:none}
+.pop .box{position:absolute;right:0;bottom:calc(100% + 8px);width:300px;background:#fff;border:1px solid #ccc;box-shadow:0 6px 20px #0002;padding:10px;z-index:5}
+.pop .box.down{bottom:auto;top:calc(100% + 8px)}
+.opt{padding:7px;border-top:1px solid #eee;cursor:pointer;font-size:12px}.opt:hover{background:#f3f3f3}.opt b{display:block}.opt span{color:#666}
+.field{border:1.5px solid #000;padding:5px 8px;margin:4px 0 10px}
+
+/* settings: same rows as web settings */
+.sec h2{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.r{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #e3e3e3}.r:first-of-type{border-top:0}
+.r .l{flex:1;min-width:0}.r .l b{font-weight:500;font-size:14px}.r .l small{display:block;color:#777;font-size:12px;margin-top:1px}
+.tog{cursor:pointer;display:inline-block;width:36px;height:20px;border:1.5px solid #000;border-radius:10px;position:relative;flex:none}.tog::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#000}.tog.on{background:#000}.tog.on::after{left:18px;background:#fff}
+.sg{display:inline-flex;border:1.5px solid #000}.sg span{padding:2px 9px;font-size:12px;cursor:pointer}.sg span.on{background:#000;color:#fff}
 </style></head>
-<body><div class="stage"><div class="sizer"><span class="muted sm">预览宽度</span><span class="btn" data-w="420">窄 · 侧栏</span><span class="btn" data-w="760">中</span><span class="btn solid" data-w="">宽 · 全屏</span></div><div class="panel">
+<body><div class="stage">
+<div class="sizer"><span class="l">预览宽度</span><button data-w="400">窄 · 侧栏</button><button data-w="700">中</button><button data-w="" class="on">宽 · 全屏</button></div>
+<div class="panel">
   <div class="hd">
-    <div class="t"><span class="logo"></span><div><div class="row"><h1>家庭配额与护栏控制</h1><span class="chip mono">v0.8.3 · 检查更新</span></div>
-      <div class="row sm muted">更新于 02:11 · 待刷新　LS v2.42.0 <span class="chip">● [家庭共享] 主开发号</span></div></div></div>
-    <div class="row acts"><span class="chip">● 家庭共享</span><span class="btn">◎ 隐私遮蔽</span><span class="btn">☾ 跟随宿主</span><span class="btn">↗ 使用教程</span><span class="btn solid">中文</span><span class="btn">EN</span><span class="btn">↻ 刷新配额</span></div>
+    <a class="brand" href="#quota">AGY Family</a>
+    <nav class="nav"><a href="#quota">配额</a><a href="#family">成员 4</a><a href="#switch">账号</a><span class="bar"></span><a href="#chat">群聊 1</a><a href="#settings">设置</a></nav>
   </div>
-  <div class="tabs"><a href="#quota">配额</a><a href="#family">家庭成员<span class="badge">4</span></a><a href="#switch">账号</a><a href="#chat">群聊投票</a><a href="#privacy">绑定与安全</a></div>
 
   <!-- 配额 -->
-  <section class="tab" id="quota">
-    <div class="hero">
-    <table><tr><th>模型池</th><th>5 小时</th><th>本周</th></tr>
-      <tr><td><b>Gemini</b></td><td><b class="big">86%</b><div class="bar"><i style="width:86%"></i></div></td><td><b class="big">74%</b><div class="bar"><i style="width:74%"></i></div></td></tr>
-      <tr><td><b>Claude / GPT</b></td><td><b class="big">42%</b><div class="bar"><i style="width:42%"></i></div></td><td><b class="big">31%</b><div class="bar"><i style="width:31%"></i></div></td></tr></table>
-    <div class="ring"><div class="c"><span>✦ Gemini</span><b>86%</b><span>5 小时剩余</span><span class="sm muted">12/19 16:04 重置</span></div></div>
-    </div>
-    <div class="box row"><b>Gemini 模型 · 周限额（7天滚动）</b><span class="sp"></span><span class="btn">恢复提示</span></div>
-    <div class="box" style="border-width:2.5px"><div class="row"><b>⚠ 检测到共享池未归因差额</b><span class="sp"></span><u class="sm muted">仅本面板收起</u></div>
-      <div>Claude / GPT 第三方模型 · 5小时限额：官方已用 58.0% / 插件上报 38.0% / 未归因 20.0%。</div>
-      <div class="sm muted">配额采样 — · 最近同步 — · 家庭同步待确认 · 本机待传 —</div></div>
-    <div class="box"><div class="row"><h2>● 同伴重任务运行中 (1)</h2><span class="sp"></span><span class="chip">180s 租约</span></div>
-      <div style="margin:4px 0">Claude / GPT 第三方模型 · 5小时限额 (/swarm 并发)</div>
-      <div class="row"><span class="chip mono">◷ ~0.65%/分 / 2分 10秒</span><span class="btn">🔔 到期提醒</span><span class="btn">礼貌接力</span></div>
-      <div class="hint" style="margin-top:6px">同组共享池正运行重任务，建议错峰并发。</div></div>
-    <div class="row" style="margin-bottom:12px"><span class="sm muted">仅统计 Antigravity 额度与付费积分，绝不自动切换模型。</span><span class="sp"></span><span class="btn">⧉ 复制状态卡</span></div>
+  <section class="tab in" id="quota">
+    <div class="grid side">
+      <div>
+        <div class="status">
+          <b class="g">家庭共享</b><a class="chip" href="#switch" style="text-decoration:none">主开发号 ▾</a>
+          <span class="dots" title="成员在线：2 人在线"><i class="on"></i><i class="on"></i><i></i><i></i></span>
+          <span class="sp"></span><span class="muted sm">已同步 02:11</span><button type="button" class="refresh" title="刷新配额" aria-label="刷新配额"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        </div>
 
-    <div class="g2">
-    <div class="box"><div class="row"><h2>Gemini 模型池</h2><span class="sp"></span><span class="chip">L1 充裕</span></div><div class="hint">Gemini Pro / Flash 等 Google 模型</div>
-      <div class="row"><b>5小时限额</b><span class="sp"></span><span class="btn sm">🔔 重置提醒</span></div>
-      <div class="row"><span class="big">86%</span><span class="muted">剩余 / 已用 14%</span><span class="sp"></span><span class="sm muted">4小时 44分后 · 今日 16:04</span></div>
-      <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div>
-      <div class="row" style="margin-top:8px"><b>周限额（7天滚动）</b><span class="sp"></span><span class="btn sm">🔔 重置提醒</span></div>
-      <div class="row"><span class="big">74%</span><span class="muted">剩余 / 已用 26%</span><span class="sp"></span><span class="sm muted">3天 13小时后 · 12月23日 01:19</span></div>
-      <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div>
-      <div class="sm muted">7天配速：余量充裕 · 日均可用 20.7%/天</div>
-      <div class="sub"><div class="row"><b>Gemini 5小时 · 个人已用（估算）</b><span class="sp"></span><b>31.4%</b></div>
-        <div class="bar" style="margin:6px 0"><i style="width:31.4%"></i></div>
-        <div class="sm muted">占家庭总池 · 已用 / 上限 11% / 35%　弹性上限 35% (池≥60%)</div><div class="sm muted">本轮破限至 50% · 仅限 5 小时，限一次</div></div></div>
+        <details class="mdl" open>
+          <summary><b>Gemini</b><span class="sum"><span>5 小时 <b style="color:var(--ok)">86%</b></span><span>本周 <b style="color:var(--ok)">74%</b></span></span></summary>
+          <div class="body">
+            <div class="ob" style="--c:var(--ok)">
+              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">86%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置 · 16:04</span></div>
+              <div class="ob-bar" data-tip="还剩 86% 额度，这个 5 小时窗口还剩 95% 的时间（4时44分后重置）"><i style="width:86%"></i><s style="left:95%"></s></div>
+            </div>
+            <div class="ob" style="--c:var(--ok)">
+              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">74%</b><span class="muted">剩余</span><span class="sp"></span><span class="muted">够用到重置</span></div>
+              <div class="ob-bar" data-tip="还剩 74% 额度，本周还剩 51% 的时间（3天13时后重置）"><i style="width:74%"></i><s style="left:51%"></s></div>
+            </div>
+            <div class="wholine">5 小时里谁用的：林晨 8 · 陈漫 6</div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 11%，上限 35%"><i style="width:31.4%;background:var(--ok)"></i></div><b>11% / 35%</b></div>
+          </div>
+        </details>
 
-    <div class="box"><div class="row"><h2>Claude / GPT 第三方池</h2><span class="chip">主瓶颈</span><span class="sp"></span><span class="chip">L2 正常</span></div><div class="hint">Claude Opus / Sonnet、GPT 等第三方模型</div>
-      <div class="row"><b>5小时限额</b><span class="sp"></span><span class="btn sm">🔔 重置提醒</span></div>
-      <div class="row"><span class="big">42%</span><span class="muted">剩余 / 已用 58%</span><span class="sp"></span><span class="sm muted">3小时 02分后 · 今日 14:22</span></div>
-      <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="sm muted">燃速: 0.52%/分 · 预计耗尽: 81 分钟</div>
-      <div class="row" style="margin-top:8px"><b>周限额（7天滚动）</b><span class="chip">主瓶颈</span><span class="sp"></span><span class="btn sm">🔔 重置提醒</span></div>
-      <div class="row"><span class="big">31%</span><span class="muted">剩余 / 已用 69%</span><span class="sp"></span><span class="sm muted">5天 7小时后 · 12月24日 19:19</span></div>
-      <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="sm muted">7天配速：消耗偏快 · 日均可用 5.8%/天</div>
-      <div class="sub"><div class="row"><b>Claude/GPT 5小时 · 个人已用（估算）</b><span class="sp"></span><b>88.0%</b></div>
-        <div class="bar" style="margin:6px 0"><i style="width:88%"></i></div>
-        <div class="sm muted">占家庭总池 · 已用 / 上限 22% / 25%　池紧收紧回 25% 保底 (&lt;60%)</div><div class="sm muted">本轮破限至 50% · 仅限 5 小时，限一次</div></div></div>
-    </div>
+        <details class="mdl">
+          <summary><b>Claude / GPT</b><span class="sum"><span>5 小时 <b style="color:var(--warn)">42%</b> · <b>81 分钟后用完</b></span><span>本周 <b style="color:var(--warn)">31%</b></span></span></summary>
+          <div class="body">
+            <div class="ob" style="--c:var(--warn)">
+              <div class="ob-head"><span class="per">5 小时</span><b class="ob-pct">42%</b><span class="muted">剩余</span><span class="sp"></span><b>81 分钟后用完，之后等 1.7 小时</b></div>
+              <div class="ob-bar" data-tip="还剩 42% 额度，这个 5 小时窗口还剩 61% 的时间（3时02分后重置）"><i style="width:42%"></i><s style="left:61%"></s></div>
+            </div>
+            <div class="ob" style="--c:var(--warn)">
+              <div class="ob-head"><span class="per">本周</span><b class="ob-pct">31%</b><span class="muted">剩余</span><span class="sp"></span><b>约 1 天后用完，之后等 4 天</b></div>
+              <div class="ob-bar" data-tip="还剩 31% 额度，本周还剩 76% 的时间（5天7时后重置）"><i style="width:31%"></i><s style="left:76%"></s></div>
+            </div>
+            <div class="wholine">5 小时里谁用的：林晨 22 · <b style="color:var(--bad)">未知 20</b> · 陈漫 16</div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 22%，上限 25%（池子低于 60% 时收紧回保底）"><i style="width:88%;background:var(--bad)"></i></div><b style="color:var(--bad)">22% / 25%</b></div>
+          </div>
+        </details>
 
-    <div class="box"><div class="row"><h2>付费 AI 积分</h2><span class="sp"></span><span class="chip">Google AI Ultra</span></div><div class="hint">与基础配额分开统计，不含 Flow 积分。</div>
-      <div class="g3"><div class="cell"><span class="sm muted">可用积分</span><b class="big mono">920</b></div><div class="cell"><span class="sm muted">月度基准</span><b class="mono">1000</b></div><div class="cell"><span class="sm muted">订阅档位</span><b>Google AI Ultra</b></div></div>
-      <div class="bar" style="margin-top:10px"><i style="width:92%"></i></div><div class="sm muted" style="margin-top:4px">不含 Flow 积分。</div></div>
+        <div class="legend"><span class="sw" style="width:2px;height:12px;background:#000;border-radius:0"></span>剩余时间，条比它短 = 用得偏快　·　鼠标停在条上看说明　　<span class="sw" style="background:var(--ok)"></span>充裕　<span class="sw" style="background:var(--warn)"></span>注意　<span class="sw" style="background:var(--bad)"></span>紧张</div>
+      </div>
 
-    <div class="box"><div class="row"><h2>本机会话与缓存节省</h2><span class="sp"></span><span class="chip">仅存本机</span></div>
-      <div class="g5" style="margin-top:8px"><div class="cell"><span class="sm muted">上下文窗口</span><b class="mono">48.2k tokens</b></div><div class="cell"><span class="sm muted">缓存命中</span><b class="mono">78%</b></div><div class="cell"><span class="sm muted">活跃租约</span><b class="mono">1</b></div><div class="cell"><span class="sm muted">缓存节省</span><b class="mono">$0.42 / ¥3.05</b></div><div class="cell"><span class="sm muted">限流 / 安全提醒</span><b class="mono">0 次异常</b></div></div></div>
-
-    <div class="box"><div class="row"><h2>省流胶囊与对话快捷动作</h2><span class="sp"></span><u class="sm">全局侧栏</u></div><div class="hint">按需附加到下一条消息，不改历史对话。</div>
-      <div class="g2" style="margin:0"><div class="kv cell"><div><b>Gemini 周限额</b><div class="sm muted">已用 26.0% / 进度 48.8% (-22.8%)</div></div><div style="text-align:right"><span class="chip">余量充裕</span><div class="sm muted">预计可用 10.2 天</div></div></div>
-      <div class="kv cell"><div><b>Claude/GPT 周限额</b><div class="sm muted">已用 69.0% / 进度 23.8% (+45.2%)</div></div><div style="text-align:right"><span class="chip">消耗偏快</span><div class="sm muted">预计可用 1.1 天</div></div></div></div>
-      <div class="row" style="margin-top:8px"><span class="btn">开启省流胶囊</span><span class="sm muted">全局视图未绑定对话。</span></div></div>
-
-    <div class="g2">
-    <div class="box"><div class="row"><h2>Swarm 任务树成本</h2><span class="sp"></span><span class="btn">刷新成本</span></div><div class="hint">按根会话汇总子代理消耗（仅存本机）。</div>
-      <div class="kv"><div><b class="mono">root-swarm</b> · 18 步<div class="sm muted">思考 36.0k · 压缩 12.0k</div></div><b>142.0k · $1.85 / ¥13.41</b></div>
-      <div class="bar" style="margin-bottom:6px"><i style="width:70%"></i></div>
-      <div class="kv"><div><b class="mono">root-goal-</b> · 9 步<div class="sm muted">思考 11.0k · 压缩 0.0k</div></div><b>64.5k · $0.62 / ¥4.50</b></div>
-      <div class="bar"><i style="width:32%"></i></div></div>
-
-    <div class="box"><div class="row"><h2>重任务排麦预约</h2><span class="sp"></span><span class="btn">刷新队列</span></div><div class="hint">大型 /swarm 前先登记时段，减少撞车。</div>
-      <div class="row"><span class="field" style="flex:1;margin:0">Claude/GPT 5小时 ▾</span><span class="field" style="margin:0">30 分钟 ▾</span><span class="btn solid">登记排麦</span></div>
-      <div class="sm muted" style="margin-top:8px">当前无排麦预约。</div></div>
+      <div>
+        <div class="tool">
+          <div class="row"><h2>正在跑重任务</h2><span class="sp"></span><span class="btn solid">+ 排麦预约</span></div>
+          <div class="big">02:10</div>
+          <div class="pbar"><i style="width:72%;background:#000"></i></div>
+          <div class="muted sm" style="margin-top:6px">陈漫 · Claude / GPT · /swarm · ~0.65%/分</div>
+          <div class="row sm" style="margin-top:6px"><span class="link">到期提醒我</span><span class="link">礼貌接力</span></div>
+        </div>
+        <div class="tool">
+          <div class="row"><h2>付费积分</h2><span class="sp"></span><span class="muted sm">Google AI Ultra</span></div>
+          <div class="row" style="align-items:baseline;margin:6px 0"><span class="big" style="margin:0">920</span><span class="muted">/ 1000 本月</span></div>
+          <div class="pbar"><i style="width:92%;background:var(--ok)"></i></div>
+        </div>
+        <div class="tool">
+          <div class="row"><h2>本机</h2><span class="i" title="只存在这台电脑上，不上传">i</span></div>
+          <div class="kv"><span class="muted">上下文</span><b>48.2k tokens</b></div>
+          <div class="kv"><span class="muted">缓存命中</span><b>78%</b></div>
+          <div class="kv"><span class="muted">缓存省下</span><b>¥3.05</b></div>
+          <details class="more" style="margin-top:6px"><summary>▸ Swarm 任务成本</summary>
+            <div class="kv"><span class="mono">root-swarm · 18 步</span><b>¥13.41</b></div>
+            <div class="kv"><span class="mono">root-goal · 9 步</span><b>¥4.50</b></div></details>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 家庭成员 -->
-  <section class="tab" id="family">
-    <div class="banner">家庭成员</div>
-    <div class="box" style="border-width:2.5px"><b>⚠ 用量关联警醒：检测到未归因消耗</b>
-      <div class="mono">Claude/GPT 5小时 · 官方已用 58.0% / 插件上报 38.0% / 未归因 20.0%</div>
-      <div>有 Antigravity 权限但未安装插件：周远 (lia***@example.com)</div></div>
-    <div class="box"><div class="row"><h2>家庭成员与权限 · 当前家庭 <span class="mono">4f8c2a10</span></h2><span class="sp"></span><span class="btn">↻ 刷新成员</span></div>
-      <div class="hint">最近 30 分钟有对话记录的成员显示在线。列表每 30 分钟刷新一次。</div>
-      <div id="mems" class="g2" style="margin:0"></div></div>
-    <div class="box"><div class="row"><h2>公平与安全动态</h2><span class="sp"></span><span class="badge">1</span></div><div class="hint">越权使用或插件异常均对全组公开，无法隐藏。</div>
-      <div class="kv"><div><span class="chip">成员</span> 苏禾 (sam***@example.org)<div class="sm muted">无权限尝试使用 Antigravity · Claude/GPT 5小时</div></div><span class="sm muted">12-19 10:57:29</span></div></div>
+  <!-- 成员 -->
+  <section class="tab in" id="family">
+    <div class="row" style="margin-bottom:14px"><span class="muted sm">Claude / GPT · 5 小时</span><span class="sp"></span>
+      <span class="seg"><button>Gemini</button><button class="on">Claude / GPT</button></span></div>
+    <div class="seats">
+      <div class="seat"><div class="top"><span class="av">林</span><div style="flex:1"><b style="font-size:16px">林晨</b><div class="muted sm"><span class="sdot" style="background:var(--ok)" title="在线"></span> v0.8.1 · 今日 24 步</div></div><span class="chip">管理员</span></div>
+        <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">22%</b></div><div class="pbar" data-tip="林晨 已用 22% · 上限 25%"><i style="width:88%;background:var(--bad)"></i></div></div>
+      <div class="seat"><div class="top"><span class="av">陈</span><div style="flex:1"><b style="font-size:16px">陈漫</b><div class="muted sm"><span class="sdot" style="background:var(--warn)" title="空闲"></span> v0.8.1 · 今日 15 步</div></div><span class="chip">成员</span></div>
+        <div class="use"><span class="muted">已用</span><b style="color:var(--warn)">16%</b></div><div class="pbar" data-tip="陈漫 已用 16% · 上限 25%"><i style="width:64%;background:var(--warn)"></i></div>
+        <div class="muted sm" style="margin-top:10px">没有 YouTube、Play 家庭库</div></div>
+      <div class="seat"><div class="top"><span class="av">周</span><div style="flex:1"><b style="font-size:16px">周远</b><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
+        <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
+        <div class="alert" style="color:var(--warn)"><span class="sdot" style="background:var(--warn)"></span> 有 Antigravity 权限，但没装插件</div></div>
+      <div class="seat"><div class="top"><span class="av">苏</span><div style="flex:1"><b style="font-size:16px">苏禾</b><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
+        <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
+        <div class="alert" style="color:var(--bad)"><span class="sdot" style="background:var(--bad)"></span> 1 条异常 · 无权限使用（已拦截）</div></div>
+      <div class="seat unk"><div class="top"><span class="av">?</span><div style="flex:1"><b style="font-size:16px;color:var(--bad)">未知</b><div class="muted sm">查不到是谁用的</div></div></div>
+        <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">20%</b></div><div class="pbar" data-tip="官方已用 58%，成员报上来 38%，差 20%"><i style="width:80%;background:repeating-linear-gradient(135deg,var(--bad) 0 2px,#fff 2px 5px)"></i></div>
+        <div class="muted sm" style="margin-top:10px">多半来自没装插件的周远</div></div>
+    </div>
   </section>
 
   <!-- 账号 -->
-  <section class="tab" id="switch">
-    <div class="box"><div class="row"><span class="av">主</span><div><b style="font-size:16px">主开发号</b><div class="mono muted">ale***@example.com</div></div></div>
-      <div class="row" style="margin:8px 0"><span class="chip">家庭共享</span><span class="chip">换号实时隔离中</span></div>
-      <div class="hint">对话中途可随时换号，个人号数据自动隔离不上传。</div>
-      <div class="row"><span class="btn">↻ 刷新账号</span><span class="btn">切号指引</span></div></div>
-    <div class="box"><h2>本机已记录账号</h2><div class="hint">仅保存配额快照，不读取账号密码或登录凭据。</div>
-      <div class="row" style="margin-bottom:10px"><span class="btn solid">全部池</span><span class="btn">完整邮箱</span><span class="sp"></span><span class="btn solid">5小时</span><span class="btn">周限额</span></div>
-      <div id="accts" class="g2" style="margin:0"></div></div>
-  </section>
-
-  <!-- 群聊投票 -->
-  <section class="tab" id="chat">
-    <div class="banner">群聊投票</div>
-    <div class="box" style="border-width:2.5px"><div class="row"><b>⚠ 检测到共享池未归因差额</b><span class="sp"></span><u class="sm muted">仅本面板收起</u></div>
-      <div>Claude / GPT 第三方模型 · 5小时限额：官方已用 58.0% / 插件上报 38.0% / 未归因 20.0%。</div>
-      <div class="sm muted">配额采样 — · 最近同步 — · 家庭同步待确认 · 本机待传 —</div></div>
-    <div class="g2">
-    <div class="box"><div class="row"><h2>临时提额投票</h2><span class="sp"></span><span class="btn">↻ 刷新投票</span></div><div class="hint">仅限有 Antigravity 权限成员投票，过半即生效。</div>
-      <div class="mem"><div class="row"><span>Claude / GPT 第三方模型 · 5小时限额 <b class="mono">+20%</b></span><span class="sp"></span><span class="chip">待表决</span></div>
-        <div class="row sm"><span>申请人: <b>陈漫</b></span><span class="sp"></span><span>当前余量: <b>42%</b></span></div>
-        <div class="row sm"><span>规则: 24h 活跃过半</span><span class="sp"></span><span>到期: <b>1小时 59分后</b></span></div>
-        <div style="margin:6px 0">需要完成发布前的集成回归验证，预计 40 分钟内收尾。</div>
-        <div class="bar"><i style="width:33%"></i></div><div class="sm muted mono" style="margin:4px 0 8px">赞成 1/3 · 反对 0（共 5 人）</div>
-        <div class="row"><span class="btn solid">✓ 同意开放</span><span class="btn">✕ 拒绝</span></div></div>
-      <div class="mem row"><span>生成 5 分钟一次性免 PIN 网页直达链接。</span><span class="sp"></span><span class="btn">🔗 打开网页看板链接</span></div></div>
-    <div class="box"><h2>发起临时提额</h2><div class="hint">用途说明加密发送，过半同意立即生效。</div>
-      <div class="sm muted">目标限额池</div><div class="field">Claude / GPT 第三方模型 · 5小时限额 ▾</div>
-      <div class="sm muted">追加幅度</div><div class="field">+20% 加额 ▾</div>
-      <div class="sm muted">加密用途（可选）</div><div class="field muted" style="height:56px">例如：发版前完成回归验证</div>
-      <span class="btn solid">提交申请</span></div>
+  <section class="tab in" id="switch">
+    <div class="row" style="margin-bottom:14px"><span class="muted sm">本机登录过的号 <span class="i" title="只存配额快照，不读密码和登录凭据。个人号的数据不会上传。">i</span></span><span class="sp"></span>
+      <span class="seg"><button class="on">5 小时</button><button>本周</button></span></div>
+    <div class="seats">
+      <div class="seat acct cur"><div class="top"><span class="av">主</span><div style="flex:1"><b style="font-size:16px">主开发号</b><div class="muted sm mono">ale***@example.com</div></div><span class="chip">AI Ultra</span></div>
+        <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>86%</b></div><div class="pbar" data-tip="16:04 重置"><i style="width:86%"></i></div></div>
+        <div class="q" style="--c:var(--warn)"><div class="row"><span>Claude / GPT</span><span class="sp"></span><b>42%</b></div><div class="pbar" data-tip="14:22 重置"><i style="width:42%"></i></div></div>
+        <div class="row sm" style="margin-top:14px"><span class="sdot" style="background:var(--ok)"></span><b>正在用</b><span class="muted">· 家庭共享</span><span class="sp"></span><span class="link">怎么切号</span></div></div>
+      <div class="seat acct"><div class="top"><span class="av">协</span><div style="flex:1"><b style="font-size:16px">协作备用号</b><div class="muted sm mono">may***@example.org</div></div><span class="chip">AI Pro</span></div>
+        <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>≈100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
+        <div class="q" style="--c:var(--ok)"><div class="row"><span>Claude / GPT</span><span class="sp"></span><b>≈100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
+        <div class="row sm" style="margin-top:14px"><span class="muted" title="05:19 同步">家庭共享</span><span class="sp"></span><span class="link" style="white-space:nowrap">移出</span><span class="btn">切到这个号</span></div></div>
+      <div class="seat acct"><div class="top"><span class="av">私</span><div style="flex:1"><b style="font-size:16px">私人学习号</b><div class="muted sm mono">per***@example.com</div></div><span class="chip">个人</span></div>
+        <div class="q" style="--c:var(--ok)"><div class="row"><span>Gemini</span><span class="sp"></span><b>100%</b></div><div class="pbar"><i style="width:100%"></i></div></div>
+        <div class="q" style="--c:var(--ok)"><div class="row"><span>Claude / GPT</span><span class="sp"></span><b>90%</b></div><div class="pbar" data-tip="14:22 重置"><i style="width:90%"></i></div></div>
+        <div class="row sm" style="margin-top:14px"><span class="muted">个人号 · 不上传</span><span class="sp"></span><span class="link" style="white-space:nowrap">移出</span><span class="btn">切到这个号</span></div></div>
     </div>
-    <div class="box"><div class="row"><h2>家庭加密群聊</h2><span class="sp"></span><span class="btn">↻ 刷新消息</span></div><div class="hint">端到端加密，与网页端实时同步。</div>
-      <div class="row" style="margin-bottom:8px"><span class="btn solid">家庭主协同群 (3 人)</span><span class="btn">发版冲刺小组 (2 人)</span><span class="btn">+ 新建群聊</span></div>
-      <div class="row sm muted">成员：<span class="chip">林晨</span><span class="chip">陈漫</span><span class="chip">周远</span></div>
-      <div style="border:1px solid #000;padding:8px;margin:8px 0;min-height:130px">
-        <div class="msg"><div class="sm muted">陈漫 11:15</div><span class="bub">我在跑一轮并发测试，大约 2 分钟后释放租约。</span></div>
-        <div class="msg me"><div class="sm muted">林晨 11:17</div><span class="bub">配额快照 · Gemini 5小时 剩余 86% / 已用 14%</span></div></div>
-      <div class="row sm"><span class="muted">快捷沟通话术</span><span class="chip">私聊</span><u>温和私聊协调</u><span class="chip">群内</span><u>群内错峰提醒</u></div>
-      <div class="field muted" style="height:50px;margin-top:8px">发送消息</div>
-      <div class="row"><span class="chip mono">AES-256-GCM E2EE</span><span class="sm muted mono">0 / 1000</span><span class="sp"></span><span class="btn">发配额卡</span><span class="btn solid">发送消息</span></div></div>
   </section>
 
-  <!-- 绑定与安全 -->
-  <section class="tab" id="privacy">
-    <div class="banner">绑定与安全</div>
-    <div class="box"><div class="row"><h2>安全护栏与自检</h2><span class="sp"></span><span class="chip">完整有效</span><span class="chip">防扣硬锁已开</span></div>
-      <div class="hint">自动校验插件文件与护栏状态，防止意外改动。</div>
-      <div class="row sm mono muted" style="margin-bottom:6px">构建指纹: e3b0c44298fc…<span class="sp"></span>v0.8.1</div>
-      <div id="togs"></div></div>
-    <div class="box"><div class="row"><h2>隐私与同步状态</h2><span class="sp"></span><span class="chip">隐私保护正常</span></div>
-      <div class="hint">不上传对话、代码与邮箱，仅同步加密计数。</div>
-      <div class="kv2"><div class="kv"><span>同步模式</span><b>云端加密同步</b></div>
-      <div class="kv"><span>同步地址</span><span class="mono">https://agy-api.example.com</span></div>
-      <div class="kv"><span>家庭组</span><span class="mono">4f8c2a10...9e3b</span></div>
-      <div class="kv"><span>匿名 ID</span><span class="mono">8c31f0a92d...41be7c</span></div>
-      <div class="kv"><span>设备 ID</span><span class="mono">7d91b204...c41a</span></div></div>
-      <div class="row" style="margin-top:8px"><span class="chip mono">e2ee_strict</span><span class="sp"></span><span class="btn">加入其他家庭</span></div></div>
-    <div class="box dash row"><b>▸ 更多诊断与运维</b><span class="sp"></span><span class="sm muted">低频工具</span></div>
+  <!-- 群聊 -->
+  <section class="tab in" id="chat">
+    <div class="row" style="margin-bottom:12px"><span class="sp"></span>
+      <details class="pop"><summary class="btn solid">+ 发起提额申请</summary><div class="box down">
+        <div class="muted sm">哪个池子</div><div class="field">Claude / GPT · 5 小时 ▾</div>
+        <div class="muted sm">加多少</div><div class="sg" style="margin:4px 0 10px"><span>+10%</span><span class="on">+20%</span><span>+35%</span><span>+50%</span></div>
+        <div class="muted sm">用途（加密发送，可不填）</div><div class="field muted" style="height:50px">例如：发版前跑回归</div>
+        <div class="row"><span class="sp"></span><span class="btn solid">提交</span></div></div></details>
+    </div>
+    <div class="chat">
+      <div class="rooms"><div class="room on">家庭主协同群<small>3 人 · 1 项投票</small></div><div class="room">发版冲刺小组<small>2 人</small></div><div class="room muted" style="font-weight:400">+ 新建群聊</div></div>
+      <div class="convo">
+        <div class="vote">
+          <div class="row" style="flex-wrap:wrap"><b>陈漫申请 Claude / GPT 5 小时 +20%</b><span class="sp"></span><span class="muted sm">1时59分后截止</span></div>
+          <div class="muted" style="margin:2px 0 8px">“发版前跑完集成回归，预计 40 分钟收尾。”</div>
+          <div class="row" style="flex-wrap:wrap"><div class="pips"><i class="y"></i><i class="need"></i><i></i><i></i><i></i></div><span class="sm">同意 <b>1</b> / 需 3 票</span><span class="sp"></span>
+            <span class="link">网页打开 ↗</span><span class="btn danger">拒绝</span><span class="btn solid">同意</span></div>
+        </div>
+        <div class="msgs">
+          <div class="date">今天</div>
+          <div class="msg"><div class="muted sm">陈漫 11:15</div><div class="bubble">我在跑一轮并发测试，大约 2 分钟后释放租约。</div></div>
+          <div class="msg me"><div class="muted sm">林晨 11:17</div><div class="bubble">配额快照 · Gemini 5 小时剩 86%</div></div>
+        </div>
+        <div class="input"><span class="f">输入消息（回车发送）</span>
+          <details class="pop"><summary class="btn">话术 ▾</summary><div class="box">
+            <div class="opt"><b>私聊 · 温和协调</b><span>Claude / GPT 只剩 42% 了，常规任务先走 Gemini 吧～</span></div>
+            <div class="opt"><b>群内 · 错峰提醒</b><span>有人在跑 /swarm，大任务先排个麦，错开 10 分钟。</span></div></div></details>
+          <span class="btn">发配额卡</span><span class="btn solid">发送</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="tab in" id="settings">
+    <div class="grid two">
+      <div>
+        <div class="sec"><h2>显示</h2>
+          <div class="r"><div class="l"><b>隐私遮蔽</b><small>遮住名字和邮箱，方便截图</small></div><span class="tog"></span></div>
+          <div class="r"><div class="l"><b>主题</b></div><span class="sg"><span>浅色</span><span>深色</span><span class="on">跟随编辑器</span></span></div>
+          <div class="r"><div class="l"><b>复制状态卡</b><small>脱敏的配额摘要，可以直接发群里</small></div><span class="btn">复制</span></div>
+        </div>
+        <div class="sec" style="margin-top:28px"><h2>提醒</h2>
+          <div class="r"><div class="l"><b>跑 /goal、/swarm 前提醒</b><small>5 小时只剩 20% 以下时</small></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>提额投票弹窗</b></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>输入框旁显示剩余额度</b></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>省流胶囊</b><small>额度快用完时，在下一条消息里提醒模型省着用</small></div><span class="tog"></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec"><h2>护栏 <span class="sdot" style="background:var(--ok)" title="插件文件完整，护栏正常"></span></h2>
+          <div class="r"><div class="l"><b>防误扣付费积分</b><small>免费额度只剩 1% 时锁住，不让扣积分</small></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>左下角切号器</b></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>本机上下文与速率统计</b></div><span class="tog on"></span></div>
+          <div class="r"><div class="l"><b>和 agy-powertools 共存</b><small>隐藏重复的胶囊</small></div><span class="tog on"></span></div>
+        </div>
+        <div class="sec" style="margin-top:28px"><h2>同步 <span class="i" title="不上传对话、代码和邮箱，只同步加密后的计数。家庭组 4f8c2a10…9e3b · 设备 7d91b204…c41a">i</span></h2>
+          <div class="r"><div class="l"><b>云端加密同步</b><small class="mono">agy-api.example.com</small></div><span class="sdot" style="background:var(--ok)" title="正常"></span></div>
+          <div class="r"><div class="l"><b>加入其他家庭</b></div><span class="btn">加入</span></div>
+          <div class="r"><div class="l"><b>版本 v0.8.3</b><small>LS v2.42.0</small></div><span class="link">检查更新</span><span class="link">诊断工具</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 </div></div>
 <script>
-const MEM=[["林晨","管理员","ale***@example.com","● 近期活跃","在线 · 今日步骤 24","2026/12/19 11:18:44","正常",[1,1,1,1,1],["主力开发","续费协调"],"22.0%",24],
-["陈漫","成员","may***@example.org","◐ 近期空闲","后台待机 · 今日步骤 15","2026/12/19 11:05:29","正常",[1,1,0,1,0],["前端研发","AI 共享"],"16.0%",15],
-["周远","成员","lia***@example.com","○ 无安装记录","插件运行状态待确认 · 今日步骤 0","—","待校验",[1,0,1,1,0],["待装插件"],"--",0],
-["苏禾","成员","sam***@example.org","○ 无安装记录","插件运行状态待确认 · 今日步骤 0","—","待校验",[0,1,1,0,1],["仅云盘与影音"],"--",0]];
-const R=["Antigravity AI","Google One 云盘","YouTube Premium","Gemini Pro/Ultra","Play 家庭媒体库"];
-document.getElementById("mems").innerHTML=MEM.map(m=>`<div class="mem"><div class="row"><span class="av">${m[0][0]}</span><div><div class="row"><b style="font-size:15px">${m[0]}</b><span class="chip">${m[1]}</span></div><div class="mono muted">${m[2]}</div></div><span class="sp"></span><span class="chip">${m[3]}</span></div>
-<div class="sm muted" style="margin:6px 0">${m[4]} · 最近联系 ${m[5]}</div>
-<div class="row" style="margin-bottom:6px"><span class="chip">${m[6]==="正常"?"⛉ ":""}${m[6]}</span>${m[6]==="正常"?'<span class="chip mono">v0.8.1</span>':""}</div>
-<div class="row" style="margin-bottom:6px">${R.map((r,i)=>`<span class="chip${m[7][i]?"":" dash"}">${m[7][i]?"✓":"✕"} ${r} ${m[7][i]?"有":"无"}</span>`).join("")}</div>
-<div class="row" style="margin-bottom:6px">${m[8].map(t=>`<span class="chip" style="border-radius:9px">${t}</span>`).join("")}</div>
-<div class="row sm" style="border-top:1px solid #ddd;padding-top:6px"><span>当前窗口已用: <b>${m[9]}</b></span><span class="sp"></span><span>今日步数: <b>${m[10]}</b></span></div></div>`).join("");
-const AC=[["主","主开发号","ale***@example.com","AI Ultra",["当前登录","家庭共享"],[["Gemini 5小时","86%","4小时 44分后 · 今日 16:04"],["Claude/GPT 5小时","42%","3小时 02分后 · 今日 14:22"]],"12-19 11:18:49",false],
-["协","协作备用号","may***@example.org","AI Pro",["家庭共享"],[["Gemini 5小时","≈100%",""],["Claude/GPT 5小时","≈100%",""]],"12-19 05:19:29",true],
-["私","私人学习号","per***@example.com","Personal",["个人直通"],[["Gemini 5小时","100%",""],["Claude/GPT 5小时","90%","3小时 02分后 · 今日 14:22"]],"12-18 23:19:29",true]];
-document.getElementById("accts").innerHTML=AC.map(a=>`<div class="mem"><div class="row"><span class="av">${a[0]}</span><div><div class="row"><b style="font-size:15px">${a[1]}</b><span class="chip">${a[3]}</span></div><div class="mono muted">${a[2]}</div></div><span class="sp"></span>${a[4].map(t=>`<span class="chip">${t}</span>`).join("")}</div>
-${a[5].map(q=>`<div style="margin-top:8px"><div class="row"><span>${q[0]}</span><span class="sp"></span><b>${q[1]}</b></div><div class="bar" style="margin:4px 0"><i style="width:${parseFloat(q[1].replace("≈",""))}%"></i></div>${q[2]?`<div class="sm muted">${q[2]}</div>`:""}</div>`).join("")}
-<div class="row sm muted" style="margin-top:8px">同步于 ${a[6]}${a[7]?'<span class="sp"></span><u>移出记录</u><span class="btn">一键切换账号</span><span class="btn">设为切换目标</span>':""}</div></div>`).join("");
-const TG=[["免费池 ≤1% 防扣硬锁","防止误扣付费积分 (Zero-Credit-Burn)"],["/goal 与 /swarm 低配额提醒","5小时余量低于 20% 时提醒"],["输入框配额浮窗","在输入框旁显示当前剩余额度"],["与 agy-powertools 精简共存","隐藏重复上下文与速率胶囊"],["本地上下文与速率统计","仅保存在本机，不上传"],["左下角悬浮账号切换器","快捷查看本地缓存账号余量"],["提额投票本地轻提醒","收到提额投票时弹出确认"]];
-document.getElementById("togs").innerHTML=TG.map(t=>`<div class="kv" style="align-items:center"><div><b>${t[0]}</b><div class="sm muted">${t[1]}</div></div><span class="tog"></span></div>`).join("");
-function show(){const id=(location.hash||"#quota").slice(1);document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}
+function show(){const id=(location.hash||"#quota").slice(1);document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===id));document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id))}
 addEventListener("hashchange",show);show();
-document.querySelectorAll(".sizer [data-w]").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".panel").style.maxWidth=b.dataset.w?b.dataset.w+"px":"";document.querySelectorAll(".sizer [data-w]").forEach(x=>x.classList.toggle("solid",x===b))}));
+document.querySelectorAll("details.mdl > summary").forEach(s=>s.addEventListener("click",e=>{const d=s.parentElement;if(d.open){e.preventDefault();return}document.querySelectorAll("details.mdl").forEach(o=>{if(o!==d)o.open=false})}));
+document.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===e.target))}));
+document.querySelectorAll(".sg").forEach(g=>g.addEventListener("click",e=>{if(e.target.parentElement!==g)return;g.querySelectorAll("span").forEach(s=>s.classList.toggle("on",s===e.target))}));
+document.querySelectorAll(".tog").forEach(t=>t.addEventListener("click",()=>t.classList.toggle("on")));
+document.querySelectorAll(".rooms .room").forEach(r=>r.addEventListener("click",()=>{if(r.textContent.startsWith("+"))return;document.querySelectorAll(".rooms .room").forEach(x=>x.classList.toggle("on",x===r))}));
+document.querySelector(".refresh").addEventListener("click",e=>{const b=e.currentTarget;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin")});
+document.querySelectorAll(".sizer button").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".panel").style.maxWidth=b.dataset.w?b.dataset.w+"px":"";document.querySelectorAll(".sizer button").forEach(x=>x.classList.toggle("on",x===b))}));
 </script>
 </body></html>
