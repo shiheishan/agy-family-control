@@ -159,3 +159,8 @@ details[style*="#fbf3e0"] { background: color-mix(in srgb, var(--yellow) 18%, #f
 .tog::after { background: var(--ink-3) !important; transition: left .15s; }
 .tog.on { background: var(--blue) !important; border-color: var(--blue) !important; }
 .tog.on::after { background: #fff !important; }
+
+/* ⓘ hover info */
+.info { position: relative; color: var(--ink-3, #999); text-decoration: none; font-size: 14px; cursor: pointer; }
+.info:hover { color: var(--blue); }
+.info:hover::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); white-space: nowrap; background: var(--ink); color: #fff; font-size: 12px; padding: 4px 9px; border-radius: 6px; z-index: 6; }

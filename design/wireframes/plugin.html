@@ -101,6 +101,9 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
 .r .l{flex:1;min-width:0}.r .l b{font-weight:500;font-size:14px}.r .l small{display:block;color:#777;font-size:12px;margin-top:1px}
 .tog{cursor:pointer;display:inline-block;width:36px;height:20px;border:1.5px solid #000;border-radius:10px;position:relative;flex:none}.tog::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#000}.tog.on{background:#000}.tog.on::after{left:18px;background:#fff}
 .sg{display:inline-flex;border:1.5px solid #000}.sg span{padding:2px 9px;font-size:12px;cursor:pointer}.sg span.on{background:#000;color:#fff}
+  .pools { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: #666; flex-wrap: wrap; } .pools i { width: 1px; height: 12px; background: #ccc; } .pools span { white-space: nowrap; }
+  #family > .row { flex-wrap: wrap; row-gap: 10px; } #family > .row .muted.sm { white-space: nowrap; } #family .seg button { white-space: nowrap; }
+  @container (max-width:619px) { #family .pools { flex-basis: 100%; } }
 </style></head>
 <body><div class="stage">
 <div class="sizer"><span class="l">预览宽度</span><button data-w="400">窄 · 侧栏</button><button data-w="700">中</button><button data-w="" class="on">宽 · 全屏</button></div>
@@ -132,7 +135,7 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
               <div class="ob-bar" data-tip="还剩 74% 额度，本周还剩 51% 的时间（3天13时后重置）· 每天可用 20.7%"><i style="width:74%"></i><s style="left:51%"></s></div>
             </div>
             <div class="wholine">5 小时里谁用的：林晨 8 · 陈漫 6</div>
-            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 11%，上限 35%"><i style="width:31.4%;background:var(--ok)"></i></div><b>11% / 35%</b><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 11%，我的上限是 35%，个人额度已用 31%"><i style="width:31.4%;background:var(--ok)"></i></div><b style="color:var(--ok)">个人 31%</b><span class="muted sm">总池 11% · 限 35%</span><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
           </div>
         </details>
 
@@ -148,7 +151,7 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
               <div class="ob-bar" data-tip="还剩 31% 额度，本周还剩 76% 的时间（5天7时后重置）· 每天只能用 5.8%"><i style="width:31%"></i><s style="left:76%"></s></div>
             </div>
             <div class="wholine">5 小时里谁用的：林晨 22 · <b style="color:var(--bad)">未知 20</b> · 陈漫 16</div>
-            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 22%，上限 25%（池子低于 60% 时收紧回保底）"><i style="width:88%;background:var(--bad)"></i></div><b style="color:var(--bad)">22% / 25%</b><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
+            <div class="mine"><span>我已用</span><div class="pbar" data-tip="我用了全家池子的 22%，上限 25%（池子低于 60% 时收紧回保底），个人额度已用 88%"><i style="width:88%;background:var(--bad)"></i></div><b style="color:var(--bad)">个人 88%</b><span class="muted sm">总池 22% · 限 25%</span><span class="link" title="这一轮 5 小时内临时放宽到 50%，每人限一次">临时放宽到 50%</span></div>
           </div>
         </details>
 
@@ -188,22 +191,24 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
 
   <!-- 成员 -->
   <section class="tab in" id="family">
-    <div class="row" style="margin-bottom:14px"><span class="muted sm">Claude / GPT · 5 小时</span><span class="sp"></span>
+    <div class="row" style="margin-bottom:14px"><span class="pools" title="全家池子剩余，四个窗口">
+      <span>Gemini 5 小时 <b style="color:var(--ok)">86%</b></span><span>本周 <b style="color:var(--ok)">74%</b></span><i></i>
+      <span>Claude 5 小时 <b style="color:var(--warn)">42%</b></span><span>本周 <b style="color:var(--warn)">31%</b></span></span><span class="sp"></span>
       <span class="seg"><button>Gemini</button><button class="on">Claude / GPT</button></span><span class="muted sm">已同步 02:11</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
     <div class="seats">
-      <div class="seat"><div class="top"><span class="av">林</span><div style="flex:1"><b style="font-size:16px">林晨</b><div class="muted sm mono">ale***@example.com</div><div class="muted sm"><span class="sdot" style="background:var(--ok)" title="在线 · 插件校验正常"></span> v0.8.1 · 今日 24 步 · 11:18</div></div><span class="chip">管理员</span></div>
-        <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">22%</b></div><div class="pbar" data-tip="林晨 已用 22% · 上限 25%"><i style="width:88%;background:var(--bad)"></i></div></div>
-      <div class="seat"><div class="top"><span class="av">陈</span><div style="flex:1"><b style="font-size:16px">陈漫</b><div class="muted sm mono">may***@example.org</div><div class="muted sm"><span class="sdot" style="background:var(--warn)" title="后台待机 · 插件校验正常"></span> v0.8.1 · 今日 15 步 · 11:05</div></div><span class="chip">成员</span></div>
-        <div class="use"><span class="muted">已用</span><b style="color:var(--warn)">16%</b></div><div class="pbar" data-tip="陈漫 已用 16% · 上限 25%"><i style="width:64%;background:var(--warn)"></i></div>
+      <div class="seat"><div class="top"><span class="av">林</span><div style="flex:1"><b style="font-size:16px">林晨</b><div class="muted sm mono">ale***@example.com</div><div class="muted sm"><span class="sdot" style="background:var(--ok)" title="在线 · 插件校验正常"></span> v0.9.3 · 今日 24 步 · 11:18</div></div><span class="chip">管理员</span></div>
+        <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--bad)">88%</b></div><div class="pbar" data-tip="林晨 占总池 22% · 个人上限 25%"><i style="width:88%;background:var(--bad)"></i></div><div class="muted sm" style="margin-top:6px">占总池 22% · 上限 25%</div></div>
+      <div class="seat"><div class="top"><span class="av">陈</span><div style="flex:1"><b style="font-size:16px">陈漫</b><div class="muted sm mono">may***@example.org</div><div class="muted sm"><span class="sdot" style="background:var(--warn)" title="后台待机 · 插件校验正常"></span> v0.9.3 · 今日 15 步 · 11:05</div></div><span class="chip">成员</span></div>
+        <div class="use"><span class="muted">个人额度已用</span><b style="color:var(--warn)">64%</b></div><div class="pbar" data-tip="陈漫 占总池 16% · 个人上限 25%"><i style="width:64%;background:var(--warn)"></i></div><div class="muted sm" style="margin-top:6px">占总池 16% · 上限 25%</div>
         <div class="muted sm" style="margin-top:10px">没有 YouTube、Play 家庭库</div></div>
       <div class="seat"><div class="top"><span class="av">周</span><div style="flex:1"><b style="font-size:16px">周远</b><div class="muted sm mono">lia***@example.com</div><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
-        <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
+        <div class="use"><span class="muted">个人额度已用</span><b class="muted">—</b></div><div class="pbar"></div><div class="muted sm" style="margin-top:6px">暂无数据</div>
         <div class="muted sm" style="margin-top:10px">没有 Google One、Play 家庭库</div><div class="alert" style="color:var(--warn)"><span class="sdot" style="background:var(--warn)"></span> 有 Antigravity 权限，但没装插件</div></div>
       <div class="seat"><div class="top"><span class="av">苏</span><div style="flex:1"><b style="font-size:16px">苏禾</b><div class="muted sm mono">sam***@example.org</div><div class="muted sm"><span class="sdot" style="background:#bbb" title="未安装插件"></span> 未安装插件</div></div><span class="chip">成员</span></div>
-        <div class="use"><span class="muted">已用</span><b class="muted">—</b></div><div class="pbar"></div>
+        <div class="use"><span class="muted">个人额度已用</span><b class="muted">—</b></div><div class="pbar"></div><div class="muted sm" style="margin-top:6px">暂无数据</div>
         <div class="muted sm" style="margin-top:10px">没有 Antigravity、Gemini Pro</div><div class="alert" style="color:var(--bad)"><span class="sdot" style="background:var(--bad)"></span> 1 条异常 · 无权限使用（已拦截）· 10:57</div></div>
       <div class="seat unk"><div class="top"><span class="av">?</span><div style="flex:1"><b style="font-size:16px;color:var(--bad)">未知</b><div class="muted sm">查不到是谁用的</div></div></div>
-        <div class="use"><span class="muted">已用</span><b style="color:var(--bad)">20%</b></div><div class="pbar" data-tip="官方已用 58%，成员报上来 38%，差 20%"><i style="width:80%;background:repeating-linear-gradient(135deg,var(--bad) 0 2px,#fff 2px 5px)"></i></div>
+        <div class="use"><span class="muted">占总池</span><b style="color:var(--bad)">20%</b></div><div class="pbar" data-tip="成员回传合计 38% + 未知 20% = 官方整池已用 58%"><i style="width:80%;background:repeating-linear-gradient(135deg,var(--bad) 0 2px,#fff 2px 5px)"></i></div>
         <div class="muted sm" style="margin-top:10px">多半来自没装插件的周远</div></div>
     </div>
   </section>
@@ -268,6 +273,7 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
           <div class="r"><div class="l"><b>隐私遮蔽</b><small>遮住名字和邮箱，方便截图</small></div><span class="tog"></span></div>
           <div class="r"><div class="l"><b>主题</b></div><span class="sg"><span>浅色</span><span>深色</span><span class="on">跟随编辑器</span></span></div>
           <div class="r"><div class="l"><b>复制状态卡</b><small>脱敏的配额摘要，可以直接发群里</small></div><span class="btn">复制</span></div>
+          <div class="r"><div class="l"><b>用量变化核对</b><small>近 1 小时官方用量涨了 9%，成员回传 7%，差 2% 记为未知</small></div><span class="btn">复制脱敏说明</span></div>
         </div>
         <div class="sec" style="margin-top:28px"><h2>提醒</h2>
           <div class="r"><div class="l"><b>跑 /goal、/swarm 前提醒</b><small>5 小时只剩 20% 以下时</small></div><span class="tog on"></span></div>
@@ -286,7 +292,7 @@ details.more summary{list-style:none;cursor:pointer;font-size:12px;color:#666}de
         <div class="sec" style="margin-top:28px"><h2>同步 <span class="i" title="不上传对话、代码和邮箱，只同步加密后的计数。家庭组 4f8c2a10…9e3b · 匿名 ID 8c31f0a92d…41be7c · 设备 7d91b204…c41a · 严格端到端加密">i</span></h2>
           <div class="r"><div class="l"><b>云端加密同步</b><small class="mono">agy-api.example.com</small></div><span class="sdot" style="background:var(--ok)" title="正常"></span></div>
           <div class="r"><div class="l"><b>加入其他家庭</b></div><span class="btn">加入</span></div>
-          <div class="r"><div class="l"><b>版本 v0.8.3</b><small>LS v2.42.0</small></div><span class="link">检查更新</span><span class="link">诊断工具</span></div>
+          <div class="r"><div class="l"><b>版本 v0.9.3</b><small>LS v2.42.0 · <span style="color:var(--bad)">v0.9.4 下载失败，还在用旧版</span></small></div><span class="link">重试更新</span><span class="link">诊断工具</span></div>
         </div>
       </div>
     </div>

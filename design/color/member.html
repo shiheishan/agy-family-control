@@ -17,7 +17,7 @@
   <div id="root"></div>
 </div>
 <script>
-const M = [{"n": "陈屿", "role": "管理员", "st": "ok", "stt": "在线 · v0.8.1", "use": 86.7, "uc": "bad", "dev": [["Win11 工作站", "0 分钟前", "ok"]], "pol": [30, 40, 45], "no": []}, {"n": "林栖", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 80, "uc": "warn", "dev": [["开发笔记本", "2 分钟前", "ok"]], "pol": [25, 35, 40], "no": ["Play 家庭库"]}, {"n": "沈砚", "role": "成员", "st": "ok", "stt": "在线 · v0.8.1", "use": 75, "uc": "warn", "dev": [["桌面终端", "4 分钟前", "ok"]], "pol": [20, 35, 40], "no": ["YouTube"]}, {"n": "苏禾", "role": "成员", "st": "warn", "stt": "空闲 · v0.8.1", "use": 60, "uc": "ok", "dev": [["便携本", "65 分钟前", "warn"]], "pol": [15, 30, 35], "no": ["Gemini Pro", "Play 家庭库"]}, {"n": "顾言", "role": "成员", "st": "none", "stt": "未安装插件", "use": 0, "uc": "ok", "dev": [], "pol": [10, 25, 30], "no": ["Google One", "YouTube", "Play 家庭库"]}, {"n": "周明", "role": "受限", "st": "none", "stt": "无需装机", "use": 0, "uc": "ok", "dev": [], "pol": [0, 0, 0], "no": ["Antigravity", "Gemini Pro"]}];
+const M = [{"n": "陈屿", "role": "管理员", "st": "ok", "stt": "在线 · v0.9.3", "use": 80, "uc": "warn", "dev": [["Win11 工作站", "0 分钟前", "ok"]], "pol": [30, 40, 45], "no": []}, {"n": "林栖", "role": "成员", "st": "ok", "stt": "在线 · v0.9.3", "use": 80, "uc": "warn", "dev": [["开发笔记本", "2 分钟前", "ok"]], "pol": [25, 35, 40], "no": ["Play 家庭库"]}, {"n": "沈砚", "role": "成员", "st": "ok", "stt": "在线 · v0.9.3", "use": 75, "uc": "warn", "dev": [["桌面终端", "4 分钟前", "ok"]], "pol": [20, 35, 40], "no": ["YouTube"]}, {"n": "苏禾", "role": "成员", "st": "warn", "stt": "空闲 · v0.9.3", "use": 60, "uc": "ok", "dev": [["便携本", "65 分钟前", "warn"]], "pol": [15, 30, 35], "no": ["Gemini Pro", "Play 家庭库"]}, {"n": "顾言", "role": "成员", "st": "none", "stt": "未安装插件", "use": 0, "uc": "ok", "dev": [], "pol": [10, 25, 30], "no": ["Google One", "YouTube", "Play 家庭库"]}, {"n": "周明", "role": "受限", "st": "none", "stt": "无需装机", "use": 0, "uc": "ok", "dev": [], "pol": [0, 0, 0], "no": ["Antigravity", "Gemini Pro"]}];
 const C = {"ok": "var(--ok)", "warn": "var(--warn)", "bad": "var(--bad)", "none": "#bbb"};
 const ANOM = {4: [["warn","会话记录被清除","12-18 10:58"]], 5: [["bad","无权限使用（已拦截）","12-18 12:38"]]};
 const mi = +new URLSearchParams(location.search).get("m") || 0;
@@ -30,7 +30,7 @@ const polBlock = f === 0
   ? '<div class="muted">受限席位，不能使用 AI 配额。</div>'
   : `<div class="pbar" title="现在用掉全家池子的 ${SH}%"><i style="width:${X(SH)}%;background:${C[m.uc]}"></i>
        <s style="left:${X(f)}%"></s><s style="left:${X(e)}%;opacity:.5"></s><s style="left:${X(t)}%;opacity:.3"></s></div>
-     <div class="ticks"><span style="left:0">0</span><span style="left:${X(SH)}%;color:${C[m.uc]};font-weight:700">现在 ${SH}%</span><span style="left:100%">50%</span></div>
+     <div class="ticks"><span style="left:0">0</span>${SH ? `<span style="left:${X(SH)}%;color:${C[m.uc]};font-weight:700">现在 ${SH}%</span>` : ""}<span style="left:100%">50%</span></div>
      <div class="rule"><b>${f}%</b><div><b style="font-size:14px">保底</b>　无论家里其他人怎么用，你至少能用到全家池子的 ${f}%。</div></div>
      <div class="rule"><b style="opacity:.6">${e}%</b><div><b style="font-size:14px">弹性</b>　全家池子还剩 60% 以上时，你可以多用到 ${e}%。</div></div>
      <div class="rule"><b style="opacity:.4">${t}%</b><div><b style="font-size:14px">尾盘</b>　快重置时池子还剩一半以上，就放宽到 ${t}%，免得浪费。</div></div>`;
@@ -39,8 +39,11 @@ document.getElementById("root").innerHTML = `
     <div class="muted"><span class="sdot" style="background:${C[m.st]}"></span>${m.stt}</div></div></div>
   <div class="grid2">
     <div>
-      <h2>个人额度已用</h2><div class="big" style="color:${C[m.uc]}">${m.use}%</div>
+      <h2>个人额度已用</h2>${m.st === "none"
+        ? '<div class="big muted">—</div><div class="pbar"></div><div class="muted" style="margin-top:6px;font-size:12px">暂无数据</div>'
+        : `<div class="big" style="color:${C[m.uc]}">${m.use}%</div>
       <div class="pbar"><i style="width:${m.use}%;background:${C[m.uc]}"></i></div>
+      <div class="muted" style="margin-top:6px;font-size:12px">占总池 ${SH}% · 个人上限 ${f}%</div>`}
       <div class="section"><h2>能用多少 <span style="font-weight:400;font-size:12px;color:#777">占全家池子</span></h2>${polBlock}</div>
     </div>
     <div>

@@ -132,6 +132,12 @@
 .head > .navgroup + .navgroup::before { content: ""; width: 1.5px; height: 18px; background: #000; margin-right: 6px; }
   .head .navgroup a.it { border-left: 0; font-size: 17px; padding: 6px 12px; }
   .tool .big { font-size: 26px; }
+  .fam { position: relative; } .fam summary { list-style: none; cursor: pointer; } .fam summary::-webkit-details-marker { display: none; }
+  .fampop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 240px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #0002; padding: 8px 0; }
+  .fampop a { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 14px; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .fampop a:hover { background: var(--soft); } .fampop a.on { font-weight: 600; } .fampop a.on span { color: var(--blue); }
+  .fampop a.new { color: var(--blue); border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; }
+  td.per { font-size: 12px; white-space: nowrap; }
 </style>
 <link rel="stylesheet" href="tokens.css" />
 </head>
@@ -153,7 +159,10 @@
       <!-- Quota panel: one collapsible card per model -->
       <div class="box" style="flex:1">
         <div class="row" style="align-items:center;margin:4px 0 12px">
-          <b style="font-size:20px">星屿家庭 AI 共享组 ▾</b><span class="chip">主号</span>
+          <details class="fam"><summary><b style="font-size:20px">星屿家庭 AI 共享组 ▾</b></summary>
+            <div class="fampop"><div class="muted" style="font-size:11px;padding:2px 10px 6px">站点管理员 · 切换家庭</div>
+              <a class="on">星屿家庭 AI 共享组 <span>✓</span></a><a>苏禾工作室 <span class="muted">3 席</span></a><a>大学室友组 <span class="muted">5 席</span></a>
+              <a class="new">+ 新建家庭</a></div></details><span class="chip">主号</span>
           <span class="dots" title="成员在线状态"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
           <span style="flex:1"></span><span class="muted" style="font-size:12px">已同步 12:58</span><button type="button" class="refresh" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         </div>
@@ -229,27 +238,27 @@
       </div>
       <div class="box" style="flex:1">
         <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span class="row" style="align-items:center;gap:12px"><h2 style="margin:0">家庭成员</h2>
+          <span class="row" style="align-items:center;gap:12px"><h2 style="margin:0">家庭成员</h2><a class="info" href="settings.html#n4" data-tip="5 席共 100% · 弹性上限 40% · 尾盘 45% · 核算基数 $320（已校准）· 点击去校准">ⓘ</a>
             <span class="seg" role="group" aria-label="切换模型"><button type="button" data-m="gem" aria-pressed="false">Gemini</button><button type="button" data-m="cla" aria-pressed="true" class="on">Claude / GPT</button></span></span>
           <a href="members.html">查看全部 →</a>
         </div>
         <table data-m="gem" hidden>
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 陈屿</td><td style="width:44%"><div class="bar" data-tip="陈屿 已用 6% · 保底 25% · 弹性上限 35%"><i style="width:6%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">6%</td><td class="num muted">12:57</td></tr>
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 林栖</td><td style="width:44%"><div class="bar" data-tip="林栖 已用 0% · 保底 25% · 弹性上限 35%"><i style="width:0%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">0%</td><td class="num muted">12:56</td></tr>
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 沈砚</td><td style="width:44%"><div class="bar" data-tip="沈砚 已用 5% · 保底 25% · 弹性上限 35%"><i style="width:5%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">5%</td><td class="num muted">12:54</td></tr>
-<tr><td><span class="sdot" style="background:var(--warn)" title="空闲"></span> 苏禾</td><td style="width:44%"><div class="bar" data-tip="苏禾 已用 3% · 保底 25% · 弹性上限 35%"><i style="width:3%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">3%</td><td class="num muted">11:53</td></tr>
-<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 顾言</td><td style="width:44%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num muted">—</td></tr>
-<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 周明</td><td style="width:44%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num muted">—</td></tr>
-<tr><td><span class="sdot" style="background:var(--unk)" title="查不到是谁"></span> <b style="color:var(--unk)">未知</b></td><td style="width:44%"><div class="bar" data-tip="未知 0%：官方已用里对不上任何成员的部分"><u style="left:0;width:0%"></u></div></td><td class="num">0%</td><td class="num muted">官方 14%</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 陈屿</td><td style="width:40%"><div class="bar" data-tip="陈屿 占总池 6% · 个人上限 30%，已用 20%"><i style="width:6%"></i><s style="left:30%"></s></div></td><td class="num">6%</td><td class="num per" style="color:var(--ok)">个人 20%</td><td class="num muted">12:57</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 林栖</td><td style="width:40%"><div class="bar" data-tip="林栖 还没用 · 个人上限 25%（满额）"><i style="width:0%"></i><s style="left:25%"></s></div></td><td class="num">0%</td><td class="num per" style="color:var(--ok)">未使用</td><td class="num muted">12:56</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 沈砚</td><td style="width:40%"><div class="bar" data-tip="沈砚 占总池 5% · 个人上限 20%，已用 25%"><i style="width:5%"></i><s style="left:20%"></s></div></td><td class="num">5%</td><td class="num per" style="color:var(--ok)">个人 25%</td><td class="num muted">12:54</td></tr>
+<tr><td><span class="sdot" style="background:var(--warn)" title="空闲"></span> 苏禾</td><td style="width:40%"><div class="bar" data-tip="苏禾 占总池 3% · 个人上限 15%，已用 20%"><i style="width:3%"></i><s style="left:15%"></s></div></td><td class="num">3%</td><td class="num per" style="color:var(--ok)">个人 20%</td><td class="num muted">11:53</td></tr>
+<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 顾言</td><td style="width:40%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num per muted">—</td><td class="num muted">—</td></tr>
+<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 周明</td><td style="width:40%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num per muted">—</td><td class="num muted">—</td></tr>
+<tr><td><span class="sdot" style="background:var(--unk)" title="查不到是谁"></span> <b style="color:var(--unk)">未知</b></td><td style="width:40%"><div class="bar" data-tip="成员回传合计 14% + 未知 0% = 官方整池已用 14%"><u style="left:0;width:0%"></u></div></td><td class="num">0%</td><td class="num per"></td><td class="num muted">官方 14%</td></tr>
         </table>
         <table data-m="cla">
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 陈屿</td><td style="width:44%"><div class="bar" data-tip="陈屿 已用 24% · 保底 25% · 弹性上限 35%"><i style="width:24%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">24%</td><td class="num muted">12:57</td></tr>
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 林栖</td><td style="width:44%"><div class="bar" data-tip="林栖 已用 20% · 保底 25% · 弹性上限 35%"><i style="width:20%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">20%</td><td class="num muted">12:56</td></tr>
-<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 沈砚</td><td style="width:44%"><div class="bar" data-tip="沈砚 已用 15% · 保底 25% · 弹性上限 35%"><i style="width:15%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">15%</td><td class="num muted">12:54</td></tr>
-<tr><td><span class="sdot" style="background:var(--warn)" title="空闲"></span> 苏禾</td><td style="width:44%"><div class="bar" data-tip="苏禾 已用 9% · 保底 25% · 弹性上限 35%"><i style="width:9%"></i><s style="left:25%"></s><s style="left:35%;opacity:.5"></s></div></td><td class="num">9%</td><td class="num muted">11:53</td></tr>
-<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 顾言</td><td style="width:44%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num muted">—</td></tr>
-<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 周明</td><td style="width:44%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num muted">—</td></tr>
-<tr><td><span class="sdot" style="background:var(--unk)" title="查不到是谁"></span> <b style="color:var(--unk)">未知</b></td><td style="width:44%"><div class="bar" data-tip="未知 10%：官方已用里对不上任何成员的部分"><u style="left:0;width:10%"></u></div></td><td class="num">10%</td><td class="num muted">官方 78%</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 陈屿</td><td style="width:40%"><div class="bar" data-tip="陈屿 占总池 24% · 个人上限 30%，已用 80%"><i style="width:24%"></i><s style="left:30%"></s></div></td><td class="num">24%</td><td class="num per" style="color:var(--warn)">个人 80%</td><td class="num muted">12:57</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 林栖</td><td style="width:40%"><div class="bar" data-tip="林栖 占总池 20% · 个人上限 25%，已用 80%"><i style="width:20%"></i><s style="left:25%"></s></div></td><td class="num">20%</td><td class="num per" style="color:var(--warn)">个人 80%</td><td class="num muted">12:56</td></tr>
+<tr><td><span class="sdot" style="background:var(--ok)" title="在线"></span> 沈砚</td><td style="width:40%"><div class="bar" data-tip="沈砚 占总池 15% · 个人上限 20%，已用 75%"><i style="width:15%"></i><s style="left:20%"></s></div></td><td class="num">15%</td><td class="num per" style="color:var(--warn)">个人 75%</td><td class="num muted">12:54</td></tr>
+<tr><td><span class="sdot" style="background:var(--warn)" title="空闲"></span> 苏禾</td><td style="width:40%"><div class="bar" data-tip="苏禾 占总池 9% · 个人上限 15%，已用 60%"><i style="width:9%"></i><s style="left:15%"></s></div></td><td class="num">9%</td><td class="num per" style="color:var(--ok)">个人 60%</td><td class="num muted">11:53</td></tr>
+<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 顾言</td><td style="width:40%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num per muted">—</td><td class="num muted">—</td></tr>
+<tr><td><span class="sdot" style="background:#bbb" title="未安装"></span> 周明</td><td style="width:40%"><div class="bar" data-tip="未安装插件，暂无数据"></div></td><td class="num">—</td><td class="num per muted">—</td><td class="num muted">—</td></tr>
+<tr><td><span class="sdot" style="background:var(--unk)" title="查不到是谁"></span> <b style="color:var(--unk)">未知</b></td><td style="width:40%"><div class="bar" data-tip="成员回传合计 68% + 未知 10% = 官方整池已用 78%"><u style="left:0;width:10%"></u></div></td><td class="num">10%</td><td class="num per"></td><td class="num muted">官方 78%</td></tr>
         </table>
       </div>
     </div>
